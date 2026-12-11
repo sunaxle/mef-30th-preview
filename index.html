@@ -561,7 +561,7 @@
 
     .portfolio-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
       gap: 20px;
     }
     .dossier-card {
@@ -884,6 +884,14 @@
     @media (max-width: 980px) {
       .page-header, .split-intake, .receipt-studio { grid-template-columns: 1fr; }
       .eval-metrics { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 20px 14px 48px; }
+      .masthead-inner, .nav-inner { padding-left: 14px; padding-right: 14px; }
+      .nav-tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; flex-wrap: nowrap; }
+      .tab-btn { white-space: nowrap; flex-shrink: 0; }
+      .receipt-kpis, .receipt-photos, .form-grid, .scene-row { grid-template-columns: 1fr !important; }
+      .toast { left: 14px; right: 14px; max-width: none; }
     }
 
     @media print {
