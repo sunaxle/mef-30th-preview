@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Let's Grab Coffee or Lunch — McAllen Education Foundation | DR3 Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --board: #18211E;
+      --board-deep: #131A18;
+      --surface: #202B27;
+      --chalk: #F4F1E8;
+      --chalk-secondary: #C6C2B6;
+      --chalk-muted: #928F84;
+      --rule: rgba(244, 241, 232, 0.13);
+      --rule-strong: rgba(244, 241, 232, 0.24);
+      --ochre: #E6B85C;
+      --ochre-bg: rgba(230, 184, 92, 0.12);
+      --sage: #84B89B;
+      --sage-bg: rgba(132, 184, 155, 0.13);
+      --radius: 6px;
+      --font-serif: 'Lora', Georgia, serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--board);
+      background-image:
+        radial-gradient(ellipse at 50% 20%, rgba(230, 184, 92, 0.06) 0%, transparent 55%),
+        radial-gradient(ellipse at 20% 80%, rgba(244, 241, 232, 0.03) 0%, transparent 50%);
+      color: var(--chalk);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .top-rail {
+      height: 4px;
+      background: linear-gradient(90deg, #543b27 0%, #7d593c 50%, #543b27 100%);
+    }
+
+    header {
+      background: var(--board-deep);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--chalk);
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 5px;
+      border: 1.5px solid var(--ochre);
+      background: var(--ochre-bg);
+      color: var(--ochre);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-name { font-family: var(--font-serif); font-size: 15.5px; font-weight: 600; }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-link {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--chalk-muted);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: var(--radius);
+      border: 1px solid var(--rule);
+    }
+    .nav-link:hover { color: var(--chalk); border-color: var(--rule-strong); }
+
+    .wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 20px 64px;
+    }
+    .card {
+      max-width: 680px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--ochre);
+      border-radius: 8px;
+      padding: 42px 38px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+    .step-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ochre);
+      background: var(--ochre-bg);
+      border: 1px solid rgba(230, 184, 92, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 4.5vw, 38px);
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    h1 em { font-style: italic; color: var(--ochre); }
+    .lead {
+      font-size: 16px;
+      color: var(--chalk-secondary);
+      max-width: 540px;
+      margin: 0 auto 28px;
+    }
+
+    .reply-box {
+      background: var(--board-deep);
+      border: 1px dashed var(--rule-strong);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 26px;
+      text-align: left;
+    }
+    .reply-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sage);
+      margin-bottom: 8px;
+    }
+    .reply-box p {
+      font-size: 14.5px;
+      color: var(--chalk);
+      margin-bottom: 10px;
+    }
+    .reply-box p:last-child { margin-bottom: 0; color: var(--chalk-secondary); font-size: 13.5px; }
+
+    .host-line {
+      padding-top: 20px;
+      border-top: 1px dashed var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      text-align: left;
+    }
+    .host-name {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .host-sub { font-size: 12.5px; color: var(--chalk-muted); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--rule-strong);
+      color: var(--chalk);
+      background: transparent;
+      min-height: 42px;
+      transition: all 0.16s ease;
+    }
+    .btn:hover { background: rgba(244, 241, 232, 0.08); border-color: var(--chalk); }
+
+    @media (max-width: 600px) {
+      .card { padding: 28px 20px; }
+      .host-line { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-rail"></div>
+
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-mark">DR3</div>
+        <div class="brand-name">MEF 30th-Anniversary Preview</div>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-link" href="index.html">1. 10× Vision</a>
+        <a class="nav-link" href="demo.html">2. Live Demo</a>
+        <a class="nav-link" href="services.html">3. Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="card">
+      <div class="step-pill">Step 4 of 4 &bull; Thank You for Taking a Look</div>
+      <h1>Please Text Me Back — Let's Grab <em>Coffee or Lunch</em>.</h1>
+      <p class="lead">
+        No slide deck, no hard sell, and zero pressure. I'd genuinely love to buy you coffee or lunch, hear what's taking up the most time on your desk right now, and talk through how we can make MEF's 30th-anniversary year the biggest one yet.
+      </p>
+
+      <div class="reply-box">
+        <div class="reply-title">Next Step</div>
+        <p><strong>Just reply to my text or email with a day &amp; time that works for you next week</strong> — morning coffee or a quick lunch anywhere in McAllen is on me.</p>
+        <p>When we meet, I'll also bring the Volunteer Grant Reviewer Portal, the 12-Month RGV Bank CRA &amp; Foundation Calendar, and a way for a local bank partner to underwrite Year 1 at $0 out of MEF's reserves.</p>
+      </div>
+
+      <div class="host-line">
+        <div>
+          <div class="host-name">Desi Romero</div>
+          <div class="host-sub">DR3 Systems &bull; Rio Grande Valley, TX</div>
+        </div>
+        <a class="btn" href="index.html">← Back to Beginning</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
