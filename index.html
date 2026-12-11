@@ -1,0 +1,2327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>McAllen Education Foundation — Grant &amp; Stewardship Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --board: #18211E;
+      --board-deep: #131A18;
+      --surface: #202B27;
+      --surface-subtle: #26332E;
+      --chalk: #F4F1E8;
+      --chalk-secondary: #C6C2B6;
+      --chalk-muted: #928F84;
+      --rule: rgba(244, 241, 232, 0.13);
+      --rule-strong: rgba(244, 241, 232, 0.24);
+      --ochre: #E6B85C;
+      --ochre-bg: rgba(230, 184, 92, 0.12);
+      --sage: #84B89B;
+      --sage-bg: rgba(132, 184, 155, 0.13);
+      --walnut: #6B4D35;
+      --ink: var(--chalk);
+      --ink-secondary: var(--chalk-secondary);
+      --ink-muted: var(--chalk-muted);
+      --navy: var(--ochre);
+      --radius: 4px;
+      --font-serif: 'Lora', Georgia, serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background-color: var(--board);
+      background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E"),
+        radial-gradient(ellipse at 18% 8%, rgba(244, 241, 232, 0.055) 0%, transparent 48%),
+        radial-gradient(ellipse at 82% 22%, rgba(230, 184, 92, 0.045) 0%, transparent 52%),
+        radial-gradient(ellipse at 50% 90%, rgba(132, 184, 155, 0.04) 0%, transparent 55%);
+      background-attachment: fixed;
+      color: var(--chalk);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    /* Top Briefing Bar */
+    .briefing-strip {
+      background: var(--board-deep);
+      color: var(--chalk-muted);
+      font-size: 11.5px;
+      letter-spacing: 0.025em;
+      border-bottom: 1px solid var(--rule);
+    }
+    .briefing-strip-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 7px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .briefing-metrics {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .briefing-metrics span strong {
+      color: var(--ochre);
+      font-family: var(--font-mono);
+      font-weight: 500;
+    }
+
+    /* Editorial Masthead & Navigation (Warm Brushed Walnut Chalk-Tray Trim) */
+    .masthead {
+      background: rgba(25, 35, 32, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--walnut);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.28), inset 0 -1px 0 rgba(230, 184, 92, 0.16);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .masthead-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 0;
+    }
+    .monogram {
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--ochre);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--ochre);
+      letter-spacing: -0.02em;
+    }
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 19.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--chalk);
+      line-height: 1.15;
+    }
+    .brand-meta {
+      font-size: 11px;
+      color: var(--chalk-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+    }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--chalk-muted);
+      padding: 0 16px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .nav-tab:hover { color: var(--chalk); }
+    .nav-tab.active {
+      color: var(--chalk);
+      font-weight: 600;
+      border-bottom-color: var(--ochre);
+    }
+    .tab-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--chalk-muted);
+    }
+    .nav-tab.active .tab-num { color: var(--ochre); }
+    .tab-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border: 1px solid var(--rule-strong);
+      border-radius: 3px;
+      color: var(--chalk-secondary);
+    }
+
+    /* Page Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 28px 72px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Editorial Section Header */
+    .page-header {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 32px;
+      align-items: end;
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .kicker {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ochre);
+      margin-bottom: 8px;
+    }
+    .page-header h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 2.8vw, 34px);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      margin: 0 0 10px;
+      color: var(--chalk);
+    }
+    .page-header p {
+      margin: 0;
+      color: var(--chalk-secondary);
+      font-size: 14px;
+      max-width: 620px;
+    }
+
+    /* Verdict Metrics Strip */
+    .verdict-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--rule);
+      border-left: 1px solid var(--rule);
+      background: var(--surface);
+    }
+    .verdict-cell {
+      padding: 14px 16px;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+    .verdict-val {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ochre);
+      line-height: 1.2;
+    }
+    .verdict-lbl {
+      font-size: 10.5px;
+      color: var(--chalk-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 4px;
+    }
+
+    /* Structural Panels (Tactile Slate Matte) */
+    .panel {
+      background: rgba(32, 43, 39, 0.88);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      box-shadow: inset 0 1px 0 rgba(244, 241, 232, 0.05), 0 8px 24px -14px rgba(0, 0, 0, 0.45);
+    }
+    .panel-head {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .panel-title {
+      font-family: var(--font-serif);
+      font-size: 17.5px;
+      font-weight: 500;
+      color: var(--chalk);
+      margin: 0;
+    }
+    .panel-sub {
+      font-size: 12px;
+      color: var(--chalk-muted);
+      margin-top: 2px;
+    }
+    .panel-body { padding: 20px; }
+
+    /* Controls & Inputs */
+    .btn {
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 0.14s, border-color 0.14s, color 0.14s;
+    }
+    .btn-primary {
+      background: var(--ochre);
+      color: #161E1B;
+      border-color: var(--ochre);
+      font-weight: 600;
+    }
+    .btn-primary:hover { background: #EFC776; border-color: #EFC776; }
+    .btn-secondary {
+      background: transparent;
+      color: var(--chalk);
+      border-color: var(--rule-strong);
+    }
+    .btn-secondary:hover { border-color: var(--chalk); background: rgba(244, 241, 232, 0.06); }
+    .btn-subtle {
+      background: var(--surface-subtle);
+      color: var(--chalk-secondary);
+      border-color: var(--rule);
+    }
+    .btn-subtle:hover { color: var(--chalk); border-color: var(--rule-strong); }
+    .btn-full { width: 100%; }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--chalk-muted);
+      margin-bottom: 5px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      padding: 8px 11px;
+      font-size: 13.5px;
+      font-family: var(--font-sans);
+      color: var(--chalk);
+      background: var(--board-deep);
+      outline: none;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: var(--chalk-muted); }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--ochre);
+      box-shadow: 0 0 0 2px rgba(230, 184, 92, 0.15);
+    }
+
+    /* Status Indicators */
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--chalk-secondary);
+      padding: 2px 8px;
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      background: rgba(244, 241, 232, 0.04);
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--chalk-muted);
+    }
+    .status-tag.cra { border-color: rgba(230, 184, 92, 0.35); background: var(--ochre-bg); color: var(--ochre); }
+    .status-tag.cra .status-dot { background: var(--ochre); }
+    .status-tag.adopted { border-color: rgba(132, 184, 155, 0.35); background: var(--sage-bg); color: var(--sage); }
+    .status-tag.adopted .status-dot { background: var(--sage); }
+    .status-tag.fresh { border-color: var(--ochre); background: var(--ochre); color: #161E1B; font-weight: 600; }
+    .status-tag.fresh .status-dot { background: #161E1B; }
+
+    /* TAB 1: TEACHER GRANT ASSISTANT */
+    .split-intake {
+      display: grid;
+      grid-template-columns: 430px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .scenario-bar {
+      padding: 12px 18px;
+      background: var(--board-deep);
+      border-bottom: 1px solid var(--rule);
+    }
+    .scenario-bar-lbl {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--chalk-muted);
+      margin-bottom: 8px;
+    }
+    .scenario-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .scenario-btn {
+      border: 1px solid var(--rule-strong);
+      background: transparent;
+      color: var(--chalk-secondary);
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: 3px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+    .scenario-btn:hover { border-color: var(--chalk); color: var(--chalk); }
+    .scenario-btn.active { background: var(--ochre); color: #161E1B; border-color: var(--ochre); font-weight: 600; }
+
+    .transcript {
+      padding: 16px 18px;
+      max-height: 330px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--board);
+      border-bottom: 1px solid var(--rule);
+    }
+    .entry {
+      padding: 10px 13px;
+      font-size: 13px;
+      line-height: 1.5;
+      border-radius: 3px;
+    }
+    .entry.assistant {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-left: 2.5px solid var(--ochre);
+      color: var(--chalk);
+    }
+    .entry.teacher {
+      background: var(--surface-subtle);
+      border: 1px solid var(--rule);
+      color: var(--chalk);
+      margin-left: 24px;
+    }
+    .entry-role {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--chalk-muted);
+      margin-bottom: 3px;
+    }
+
+    .step-bar {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--chalk-muted);
+      font-family: var(--font-mono);
+      margin-bottom: 8px;
+    }
+    .progress-line {
+      height: 2px;
+      background: var(--rule);
+      margin-bottom: 14px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--ochre);
+      transition: width 0.2s ease;
+    }
+
+    .eval-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--rule);
+      border-left: 1px solid var(--rule);
+      margin-bottom: 16px;
+    }
+    .eval-cell {
+      padding: 12px 14px;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      background: var(--board-deep);
+    }
+    .eval-cell .v { font-family: var(--font-mono); font-size: 16px; font-weight: 600; color: var(--chalk); }
+    .eval-cell .l { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--chalk-muted); margin-top: 2px; }
+
+    .brief-quote {
+      border-left: 2.5px solid var(--ochre);
+      padding: 11px 14px;
+      background: var(--ochre-bg);
+      font-size: 13.5px;
+      color: var(--chalk);
+      margin-bottom: 14px;
+    }
+    .rubric-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 16px;
+      font-size: 12.5px;
+      color: var(--chalk-secondary);
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+    }
+    .rubric-item { display: flex; align-items: center; gap: 7px; }
+    .rubric-check { color: var(--sage); font-weight: 600; font-family: var(--font-mono); }
+
+    .draft-editor {
+      width: 100%;
+      min-height: 220px;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--chalk);
+      background: var(--board-deep);
+      resize: vertical;
+    }
+    .action-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 16px 20px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+    }
+
+    /* TAB 2: ADOPT-A-CLASSROOM PORTFOLIO */
+    .filter-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-tab {
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--chalk-secondary);
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      border-radius: 3px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+    .filter-tab:hover { border-color: var(--chalk); color: var(--chalk); }
+    .filter-tab.active { background: var(--ochre); color: #161E1B; border-color: var(--ochre); font-weight: 600; }
+    .search-input {
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      padding: 7px 12px;
+      font-size: 13px;
+      width: 280px;
+      max-width: 100%;
+      font-family: var(--font-sans);
+      background: var(--board-deep);
+      color: var(--chalk);
+      outline: none;
+    }
+    .search-input::placeholder { color: var(--chalk-muted); }
+    .search-input:focus { border-color: var(--ochre); }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 20px;
+    }
+    .dossier-card {
+      background: rgba(32, 43, 39, 0.88);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: inset 0 1px 0 rgba(244, 241, 232, 0.05), 0 8px 22px -14px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.15s, background 0.15s, transform 0.15s;
+    }
+    .dossier-card:hover { border-color: var(--rule-strong); background: rgba(38, 51, 46, 0.94); transform: translateY(-1px); }
+    .dossier-card.fresh { border-top: 2px solid var(--ochre); }
+    .dossier-card.adopted { border-top: 2px solid var(--sage); }
+
+    .dossier-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .dossier-amount {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ochre);
+      white-space: nowrap;
+    }
+    .dossier-campus {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sage);
+      margin-bottom: 4px;
+    }
+    .dossier-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1.25;
+      margin: 0 0 8px;
+      color: var(--chalk);
+    }
+    .dossier-desc {
+      font-size: 13.5px;
+      color: var(--chalk-secondary);
+      margin: 0 0 16px;
+    }
+    .dossier-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--chalk-muted);
+      padding: 10px 0;
+      border-top: 1px dashed rgba(244, 241, 232, 0.16);
+      border-bottom: 1px dashed rgba(244, 241, 232, 0.16);
+      margin-bottom: 14px;
+    }
+    .dossier-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* TAB 3: LOG-ONCE IMPACT RECEIPT */
+    .receipt-studio {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .scene-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+    .scene-btn {
+      border: 1px solid var(--rule-strong);
+      background: var(--board-deep);
+      color: var(--chalk-secondary);
+      padding: 7px 6px;
+      font-size: 11.5px;
+      font-weight: 500;
+      border-radius: 3px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .scene-btn.active { border-color: var(--ochre); background: var(--ochre); color: #161E1B; font-weight: 600; }
+
+    /* Warm Parchment 1-Page Printable Receipt (Pinned on Slate Board) */
+    .receipt-document {
+      background: #F4F0E6;
+      color: #1A221F;
+      border: 1px solid #C9C1AE;
+      padding: 36px 40px;
+    }
+    .receipt-document * { --ink: #18211E; --ink-secondary: #3E4541; --ink-muted: #5A5A52; --navy: #1E2B26; }
+    .receipt-doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 2px solid #1E2B26;
+      gap: 16px;
+    }
+    .receipt-doc-header h2 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 600;
+      margin: 0 0 4px;
+      color: #18211E;
+    }
+    .receipt-doc-header .doc-sub {
+      font-size: 11.5px;
+      color: #5A5A52;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .receipt-doc-meta {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #3E4541;
+      line-height: 1.6;
+    }
+
+    .receipt-recipient {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 14px 0;
+      border-bottom: 1px solid #D5CEBE;
+      margin-bottom: 18px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .receipt-recipient .lbl {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #5A5A52;
+      margin-bottom: 3px;
+    }
+    .receipt-recipient .donor-name {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 500;
+      color: #18211E;
+    }
+    .receipt-recipient .grant-val {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 600;
+      color: #1E2B26;
+    }
+
+    .receipt-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid #D5CEBE;
+      border-left: 1px solid #D5CEBE;
+      margin-bottom: 20px;
+      background: #FAF7F0;
+    }
+    .receipt-kpi {
+      padding: 12px 14px;
+      border-right: 1px solid #D5CEBE;
+      border-bottom: 1px solid #D5CEBE;
+    }
+    .receipt-kpi .k-val { font-family: var(--font-mono); font-size: 15px; font-weight: 600; color: #18211E; }
+    .receipt-kpi .k-lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: #5A5A52; margin-top: 3px; }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .photo-frame {
+      border: 1px solid #C9C1AE;
+      height: 160px;
+      position: relative;
+      overflow: hidden;
+      background: #18211E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(24, 33, 30, 0.85);
+      color: #F4F1E8;
+      font-size: 11px;
+      padding: 5px 10px;
+    }
+
+    .outcomes-section {
+      padding: 16px 0;
+      border-top: 1px solid #D5CEBE;
+      border-bottom: 1px solid #D5CEBE;
+      margin-bottom: 20px;
+    }
+    .outcomes-section h4 {
+      margin: 0 0 10px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #5A5A52;
+    }
+    .outcomes-section ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: #18211E;
+    }
+    .outcomes-section li { margin-bottom: 6px; }
+
+    .receipt-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      font-size: 11.5px;
+      color: #5A5A52;
+    }
+    .sig-name { font-family: var(--font-serif); font-size: 16px; color: #18211E; font-weight: 600; }
+    .tax-disclaimer { max-width: 340px; text-align: right; font-size: 11px; line-height: 1.45; }
+
+    .dispatch-copy {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .dispatch-copy pre {
+      white-space: pre-wrap;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--chalk-secondary);
+      background: var(--board-deep);
+      padding: 12px 14px;
+      border: 1px solid var(--rule);
+      margin: 10px 0 0;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 17, 15, 0.72);
+      display: none;
+      place-items: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      max-width: 500px;
+      width: 100%;
+      padding: 26px 28px;
+      color: var(--chalk);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .modal h3 { font-family: var(--font-serif); font-size: 22px; font-weight: 500; margin: 4px 0 0; color: var(--chalk); }
+    .close-x {
+      border: 1px solid var(--rule-strong);
+      background: var(--board-deep);
+      width: 28px; height: 28px;
+      cursor: pointer;
+      color: var(--chalk-secondary);
+      font-size: 16px;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--board-deep);
+      border: 1px solid var(--rule);
+      font-size: 12.5px;
+      color: var(--chalk-secondary);
+      margin-bottom: 16px;
+    }
+    .checkbox-row input { width: auto; margin-top: 2px; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--board-deep);
+      color: var(--chalk);
+      padding: 12px 18px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--rule-strong);
+      border-left: 3px solid var(--ochre);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.2s ease;
+      z-index: 200;
+      max-width: 420px;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    @media (max-width: 980px) {
+      .page-header, .split-intake, .receipt-studio { grid-template-columns: 1fr; }
+      .eval-metrics { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media print {
+      body { background: #fff; color: #18211E; }
+      .briefing-strip, .masthead, .no-print, .dispatch-copy, #tab-chatbot, #tab-catalog, .toast, .modal-backdrop {
+        display: none !important;
+      }
+      .container { padding: 0; max-width: 100%; }
+      #tab-receipt { display: block !important; }
+      .receipt-studio { display: block; }
+      .receipt-document { background: #fff; border: none; padding: 12px 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Institutional Briefing Strip -->
+  <div class="briefing-strip">
+    <div class="briefing-strip-inner">
+      <div id="strip-org">MCALLEN EDUCATION FOUNDATION · 501(c)(3) EIN 74-2793217 · 30TH ANNIVERSARY (1996–2026)</div>
+      <div class="briefing-metrics">
+        <span>DISTRICT: <strong id="strip-district">31 CAMPUSES</strong></span>
+        <span>LMI / CRA ELIGIBILITY: <strong id="strip-lmi">68%–74%</strong></span>
+        <span>PROGRAM PAYOUT: <strong>~95%</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <div class="monogram" id="brand-crest">30</div>
+        <div>
+          <div class="brand-title" id="brand-name">McAllen Education Foundation</div>
+          <div class="brand-meta" id="brand-tagline">Grant Administration &amp; Donor Stewardship Desk</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Workspace Sections">
+        <button class="nav-tab active" data-tab="chatbot" onclick="switchTab('chatbot')">
+          <span class="tab-num">01</span> Teacher Grant Intake
+        </button>
+        <button class="nav-tab" data-tab="catalog" onclick="switchTab('catalog')">
+          <span class="tab-num">02</span> Adopt-a-Classroom Portfolio <span class="tab-count" id="catalog-count-badge">8</span>
+        </button>
+        <button class="nav-tab" data-tab="receipt" onclick="switchTab('receipt')">
+          <span class="tab-num">03</span> Impact Verification &amp; Receipt
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: TEACHER GRANT INTAKE -->
+    <section id="tab-chatbot" class="tab-panel active">
+      <div class="page-header">
+        <div>
+          <div class="kicker">Module 01 · Structured Educator Intake</div>
+          <h1>Guided Teacher Grant Assistant</h1>
+          <p>
+            Educators across all 31 McAllen ISD campuses complete six structured prompts in three minutes. The desk synthesizes a rubric-aligned Innovative Teaching Grant draft, computes cost-per-student metrics for the review committee, and routes unfunded finalists into the Adopt-a-Classroom portfolio in one click.
+          </p>
+        </div>
+        <div class="verdict-strip">
+          <div class="verdict-cell">
+            <div class="verdict-val" id="intake-total-reqs">285</div>
+            <div class="verdict-lbl">5× Cycle Volume (vs. 57)</div>
+          </div>
+          <div class="verdict-cell">
+            <div class="verdict-val" id="intake-total-dollars">$612k+</div>
+            <div class="verdict-lbl">Simulated Pipeline</div>
+          </div>
+          <div class="verdict-cell">
+            <div class="verdict-val">31 / 31</div>
+            <div class="verdict-lbl">Campuses Active</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-intake">
+        <!-- Left: Structured Guided Intake -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Educator Intake Session</h2>
+              <div class="panel-sub">Mobile-first guided Q&amp;A</div>
+            </div>
+            <button class="btn btn-subtle" onclick="resetChat()" style="padding:5px 10px; font-size:11.5px;">Reset</button>
+          </div>
+
+          <div class="scenario-bar">
+            <div class="scenario-bar-lbl">Sample Educator Scenarios</div>
+            <div class="scenario-row" id="scenario-chips"></div>
+          </div>
+
+          <div class="transcript" id="chat-stream"></div>
+
+          <div class="panel-body">
+            <div class="step-bar">
+              <span id="chat-step-label">STEP 01 / 06 · CAMPUS &amp; EDUCATOR</span>
+              <span id="chat-step-pct">17%</span>
+            </div>
+            <div class="progress-line"><div class="progress-fill" id="chat-progress-fill" style="width:17%;"></div></div>
+            <div id="chat-step-inputs"></div>
+          </div>
+        </div>
+
+        <!-- Right: Committee Evaluation & Proposal Draft -->
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Committee Pre-Score Briefing</h2>
+                <div class="panel-sub">Standardized evaluation memo generated automatically upon intake</div>
+              </div>
+              <span class="status-tag adopted" id="out-rubric-score"><span class="status-dot"></span>Score: 96 / 100</span>
+            </div>
+            <div class="panel-body">
+              <div class="eval-metrics">
+                <div class="eval-cell"><div class="v" id="sum-amount">$2,200</div><div class="l">Requested</div></div>
+                <div class="eval-cell"><div class="v" id="sum-students">120</div><div class="l">Students</div></div>
+                <div class="eval-cell"><div class="v" id="sum-cps">$18.33</div><div class="l">Cost / Student</div></div>
+                <div class="eval-cell"><div class="v" id="sum-category" style="font-family:var(--font-sans); font-size:13px; padding-top:2px;">STEM &amp; Robotics</div><div class="l">Program Area</div></div>
+              </div>
+
+              <div class="brief-quote" id="out-committee-summary"></div>
+              <div class="rubric-list" id="out-rubric-checks"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Innovative Teaching Grant Draft</h2>
+                <div class="panel-sub">Editable plain-English proposal aligned to foundation rubric</div>
+              </div>
+              <span class="status-tag cra" id="out-cra-flag"><span class="status-dot"></span>CRA-Eligible · 68–74% LMI</span>
+            </div>
+            <div class="panel-body">
+              <textarea class="draft-editor" id="out-grant-draft"></textarea>
+            </div>
+          </div>
+
+          <div class="action-strip">
+            <div>
+              <strong style="font-size:13.5px; color:var(--ink);">Committee Triage &amp; District Surge Simulation</strong>
+              <div style="font-size:12.5px; color:var(--ink-secondary);">Publish this single finalist—or simulate a district-wide wave of 25 incoming teacher requests across all 31 campuses.</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-secondary" onclick="simulateDistrictSurge(25)">
+                Simulate +25 Teacher Requests
+              </button>
+              <button class="btn btn-primary" onclick="publishDraftToCatalog()">
+                Publish Finalist → Adopt-a-Classroom
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ADOPT-A-CLASSROOM PORTFOLIO -->
+    <section id="tab-catalog" class="tab-panel">
+      <div class="page-header">
+        <div>
+          <div class="kicker">Module 02 · Unfunded Finalist Portfolio</div>
+          <h1>Adopt-a-Classroom Sponsor Catalog</h1>
+          <p>
+            Vetted McAllen ISD classroom proposals ready for direct underwriting by local businesses, donor-advised funds, and regional bank CRA community development desks.
+          </p>
+        </div>
+        <div class="verdict-strip" style="grid-template-columns: repeat(4, 1fr);">
+          <div class="verdict-cell">
+            <div class="verdict-val" id="stat-raised">$418,500</div>
+            <div class="verdict-lbl">Adopted YTD (3.7× Last Yr)</div>
+          </div>
+          <div class="verdict-cell">
+            <div class="verdict-val" id="stat-pipeline">$612,450</div>
+            <div class="verdict-lbl">Total 5× Demand Pool</div>
+          </div>
+          <div class="verdict-cell">
+            <div class="verdict-val" id="stat-adopted">192 / 285</div>
+            <div class="verdict-lbl">Classrooms Funded</div>
+          </div>
+          <div class="verdict-cell">
+            <div class="verdict-val" id="stat-students">36,400+</div>
+            <div class="verdict-lbl">Student Impacts</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-toolbar">
+        <div class="filter-tabs" id="level-filters">
+          <button class="filter-tab active" onclick="setLevelFilter('All', this)">All (285)</button>
+          <button class="filter-tab" onclick="setLevelFilter('Open', this)">Open to Adopt</button>
+          <button class="filter-tab" onclick="setLevelFilter('Funded', this)">Funded / Adopted</button>
+          <button class="filter-tab" onclick="setLevelFilter('Elementary', this)">Elementary</button>
+          <button class="filter-tab" onclick="setLevelFilter('Middle', this)">Middle</button>
+          <button class="filter-tab" onclick="setLevelFilter('High', this)">High</button>
+          <button class="filter-tab" onclick="setLevelFilter('CRA', this)">CRA-Eligible</button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <select id="campus-filter" onchange="visibleCount=18; renderCatalog()" style="border:1px solid var(--rule-strong); border-radius:var(--radius); padding:7px 10px; font-size:12.5px; font-family:var(--font-sans); background:var(--board-deep); color:var(--chalk); max-width:210px;">
+            <option value="All">All 31 Campuses</option>
+          </select>
+          <input
+            type="search"
+            id="search-box"
+            class="search-input"
+            style="width:220px;"
+            placeholder="Search teacher, sponsor, STEM..."
+            oninput="visibleCount=18; renderCatalog()"
+          />
+        </div>
+      </div>
+
+      <div class="portfolio-grid" id="catalog-grid"></div>
+      <div id="catalog-pagination" style="text-align:center; margin-top:26px;"></div>
+    </section>
+
+    <!-- TAB 3: LOG-ONCE IMPACT -> INSTANT DONOR RECEIPT -->
+    <section id="tab-receipt" class="tab-panel">
+      <div class="page-header no-print">
+        <div>
+          <div class="kicker">Module 03 · Post-Grant Stewardship &amp; Verification</div>
+          <h1>Log-Once Impact Verification &amp; Donor Receipt</h1>
+          <p>
+            Funded educators submit two classroom photographs and three concise learning outcomes from any mobile device. The platform formats a print-ready 1-page 501(c)(3) Donor Impact Receipt and sponsor acknowledgment within 48 hours.
+          </p>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-secondary" onclick="copySocialPost()">Copy Sponsor Acknowledgment</button>
+          <button class="btn btn-primary" onclick="window.print()">Print / Save 1-Page PDF</button>
+        </div>
+      </div>
+
+      <div class="receipt-studio">
+        <!-- Left: Educator Check-In Form -->
+        <div class="panel no-print">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Educator Verification Form</h2>
+              <div class="panel-sub">90-second mobile check-in · Live preview</div>
+            </div>
+            <span class="status-tag adopted"><span class="status-dot"></span>Synced</span>
+          </div>
+          <div class="panel-body">
+            <div class="field">
+              <label for="preset-select">Funded / Adopted Grant</label>
+              <select id="preset-select" onchange="loadGrantIntoReceipt(this.value)"></select>
+            </div>
+
+            <div class="field">
+              <label for="r-sponsor">Sponsoring Institution / Donor</label>
+              <input type="text" id="r-sponsor" oninput="syncReceipt()" />
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <div class="field">
+                <label for="r-campus">Campus</label>
+                <input type="text" id="r-campus" oninput="syncReceipt()" />
+              </div>
+              <div class="field">
+                <label for="r-amount">Grant Amount</label>
+                <input type="text" id="r-amount" oninput="syncReceipt()" />
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <div class="field">
+                <label for="r-teacher">Lead Educator</label>
+                <input type="text" id="r-teacher" oninput="syncReceipt()" />
+              </div>
+              <div class="field">
+                <label for="r-students">Students Reached</label>
+                <input type="number" id="r-students" oninput="syncReceipt()" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="r-title">Project Title</label>
+              <input type="text" id="r-title" oninput="syncReceipt()" />
+            </div>
+
+            <div class="field">
+              <label>Verified Classroom Outcomes (3 Bullets)</label>
+              <input type="text" id="r-b1" style="margin-bottom:6px;" oninput="syncReceipt()" />
+              <input type="text" id="r-b2" style="margin-bottom:6px;" oninput="syncReceipt()" />
+              <input type="text" id="r-b3" oninput="syncReceipt()" />
+            </div>
+
+            <div class="field" style="margin-bottom:0;">
+              <label>Classroom Documentation Photos</label>
+              <div class="scene-row">
+                <div class="scene-btn active" data-scene="stem" onclick="setPhotoScene('stem', this)">STEM Lab</div>
+                <div class="scene-btn" data-scene="music" onclick="setPhotoScene('music', this)">Fine Arts</div>
+                <div class="scene-btn" data-scene="reading" onclick="setPhotoScene('reading', this)">Literacy</div>
+              </div>
+              <input type="file" id="photo-upload" accept="image/*" multiple style="margin-top:8px; font-size:12px;" onchange="handlePhotoUpload(event)" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Archival 1-Page Printable Receipt -->
+        <div>
+          <div class="receipt-document" id="printable-receipt">
+            <div class="receipt-doc-header">
+              <div>
+                <h2 id="receipt-org-name">McAllen Education Foundation</h2>
+                <div class="doc-sub">Official Classroom Impact Receipt &amp; 501(c)(3) Donor Acknowledgment</div>
+              </div>
+              <div class="receipt-doc-meta">
+                <strong id="receipt-anniv-label" style="color:var(--navy);">30TH ANNIVERSARY</strong><br />
+                <span id="receipt-ein-line">1996–2026 · EIN 74-2793217</span>
+              </div>
+            </div>
+
+            <div class="receipt-recipient">
+              <div>
+                <div class="lbl">Presented with Gratitude To</div>
+                <div class="donor-name" id="out-sponsor">Lone Star National Bank</div>
+                <div style="font-size:13px; color:var(--ink-secondary); margin-top:3px;">
+                  Funded Project: <strong id="out-title" style="color:var(--ink);"></strong>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div class="lbl">Direct Classroom Grant</div>
+                <div class="grant-val" id="out-amount">$2,500</div>
+              </div>
+            </div>
+
+            <div class="receipt-kpis">
+              <div class="receipt-kpi">
+                <div class="k-val" id="out-students">165</div>
+                <div class="k-lbl">Students Reached</div>
+              </div>
+              <div class="receipt-kpi">
+                <div class="k-val" id="out-campus" style="font-family:var(--font-sans); font-size:13.5px;">Cathey Middle School</div>
+                <div class="k-lbl">Partner Campus</div>
+              </div>
+              <div class="receipt-kpi">
+                <div class="k-val" id="out-teacher" style="font-family:var(--font-sans); font-size:13.5px;">Ms. Elena Trevino</div>
+                <div class="k-lbl">Lead Educator</div>
+              </div>
+            </div>
+
+            <div class="photo-grid">
+              <div class="photo-frame" id="photo-slot-1"></div>
+              <div class="photo-frame" id="photo-slot-2"></div>
+            </div>
+
+            <div class="outcomes-section">
+              <h4>Verified Classroom Outcomes</h4>
+              <ul>
+                <li id="out-b1"></li>
+                <li id="out-b2"></li>
+                <li id="out-b3"></li>
+              </ul>
+            </div>
+
+            <div class="receipt-footer">
+              <div>
+                <div class="sig-name" id="receipt-ed-name">Heather Pardo</div>
+                <div id="receipt-ed-title">Executive Director, McAllen Education Foundation</div>
+                <div style="font-size:11px; margin-top:2px;" id="receipt-board-line">Jason Leal, Board President · mcallenef.org</div>
+              </div>
+              <div class="tax-disclaimer" id="receipt-tax-note">
+                McAllen Education Foundation Inc. is an independent 501(c)(3) public charity (EIN: 74-2793217). No goods or services were provided in exchange for this contribution.
+              </div>
+            </div>
+          </div>
+
+          <div class="dispatch-copy no-print">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-secondary);">Prepared Sponsor Acknowledgment Copy (LinkedIn / Newsletter)</strong>
+              <span style="font-size:11.5px; color:var(--ink-muted);">Ready to publish</span>
+            </div>
+            <pre id="out-social"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SPONSOR / CRA INVOICE MODAL -->
+  <div class="modal-backdrop" id="sponsor-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="kicker" style="margin-bottom:2px;" id="m-mode-tag">GIVEBUTTER CHECKOUT</div>
+          <h3 id="m-title">Adopt Classroom</h3>
+          <div style="font-size:12.5px; color:var(--ink-muted); margin-top:2px;" id="m-campus"></div>
+        </div>
+        <button class="close-x" onclick="closeModal()" aria-label="Close">&times;</button>
+      </div>
+      <p style="font-size:13.5px; color:var(--ink-secondary); margin:0 0 16px;" id="m-summary"></p>
+
+      <div class="field">
+        <label for="m-sponsor-name">Institution, Business, or Donor Name</label>
+        <input type="text" id="m-sponsor-name" placeholder="e.g., Lone Star National Bank, Frost Bank, Noble Texas Builders" />
+      </div>
+      <div class="field">
+        <label for="m-sponsor-email">Contact Email (501(c)(3) Receipt &amp; Impact Documentation)</label>
+        <input type="email" id="m-sponsor-email" placeholder="community@institution.com" />
+      </div>
+      <div class="field" id="m-cra-extra" style="display:none;">
+        <label for="m-cra-officer">CRA / Community Development Officer (Optional)</label>
+        <input type="text" id="m-cra-officer" placeholder="Name and title for OCC/FDIC documentation packet" />
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="m-bowling" checked />
+        <label for="m-bowling" id="m-check-lbl" style="margin:0; cursor:pointer; text-transform:none; letter-spacing:0; font-weight:400;">Credit toward 30th-Anniversary Sponsor Recognition</label>
+      </div>
+      <button class="btn btn-primary btn-full" id="m-confirm-btn" onclick="confirmAdoption()">Confirm Classroom Adoption</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================================================================
+       WHITE-LABEL TENANT CONFIGURATION
+       Swap this single object to rebrand for any RGV or Texas TEFN foundation.
+       ========================================================================= */
+    const DISTRICT_CONFIG = {
+      orgName: 'McAllen Education Foundation',
+      shortName: 'MEF',
+      districtName: 'McAllen ISD',
+      ein: '74-2793217',
+      crestText: '30',
+      anniversaryLabel: '30th Anniversary',
+      anniversaryYears: '1996–2026',
+      tagline: 'Grant Administration & Donor Stewardship · All 31 McAllen ISD Campuses',
+      econDisadvRate: '68%–74%',
+      executiveDirector: 'Heather Pardo',
+      boardPresident: 'Jason Leal',
+      website: 'mcallenef.org',
+      givebutterUrl: 'https://givebutter.com/mcallenef',
+      hashtags: '#McAllenISD #McAllenEducationFoundation #30YearsOfImpact',
+      campuses: [
+        { name: 'Achieve Early College High School', level: 'High' },
+        { name: 'James "Nikki" Rowe High School', level: 'High' },
+        { name: 'Lamar Academy', level: 'High' },
+        { name: 'McAllen High School', level: 'High' },
+        { name: 'McAllen Memorial High School', level: 'High' },
+        { name: 'Brown Middle School', level: 'Middle' },
+        { name: 'Cathey Middle School', level: 'Middle' },
+        { name: 'De Leon Middle School', level: 'Middle' },
+        { name: 'Fossum Middle School', level: 'Middle' },
+        { name: 'Morris Middle School', level: 'Middle' },
+        { name: 'Travis Middle School', level: 'Middle' },
+        { name: 'Alvarez Elementary School', level: 'Elementary' },
+        { name: 'Bonham Elementary School', level: 'Elementary' },
+        { name: 'Castañeda Elementary School', level: 'Elementary' },
+        { name: 'Escandon Elementary School', level: 'Elementary' },
+        { name: 'Fields Elementary School', level: 'Elementary' },
+        { name: 'Garza Elementary School', level: 'Elementary' },
+        { name: 'Gonzalez Elementary School', level: 'Elementary' },
+        { name: 'Hendricks Elementary School', level: 'Elementary' },
+        { name: 'Houston Elementary School', level: 'Elementary' },
+        { name: 'Jackson Elementary School', level: 'Elementary' },
+        { name: 'McAuliffe Elementary School', level: 'Elementary' },
+        { name: 'Milam Elementary School', level: 'Elementary' },
+        { name: 'Perez Elementary School', level: 'Elementary' },
+        { name: 'Rayburn Elementary School', level: 'Elementary' },
+        { name: 'Roosevelt Elementary School', level: 'Elementary' },
+        { name: 'Sanchez Elementary School', level: 'Elementary' },
+        { name: 'Seguin Elementary School', level: 'Elementary' },
+        { name: 'Thigpen-Zavala Elementary School', level: 'Elementary' },
+        { name: 'Wilson Elementary School', level: 'Elementary' },
+        { name: 'Instruction & Guidance Center (IGC)', level: 'High' }
+      ],
+      sampleScenarios: [
+        {
+          id: 'sc-robotics',
+          label: '4th-Grade Robotics',
+          teacher: 'Ms. Valeria Morales',
+          campus: 'Fields Elementary School',
+          gradeSubject: '4th Grade Science & STEM',
+          category: 'STEM & Robotics',
+          scene: 'stem',
+          need: 'Fourth-grade students lack hands-on engineering hardware to connect abstract force-and-motion TEKS units to programmable robotics.',
+          items: '8 LEGO Spike Essential kits ($1,680), 4 charging hubs ($320), reusable obstacle mat & storage ($200)',
+          amount: 2200,
+          students: 120,
+          metric: '85%+ of students will build and program a sensor-guided rover and raise 4th-grade science benchmark mastery by 15 percentage points.'
+        },
+        {
+          id: 'sc-literacy',
+          label: 'Bilingual Literacy',
+          teacher: 'Mr. Daniel Garza',
+          campus: 'Thigpen-Zavala Elementary School',
+          gradeSubject: '2nd Grade Dual-Language Reading',
+          category: 'Literacy & Bilingual',
+          scene: 'reading',
+          need: 'Emerging bilingual 2nd graders need leveled Spanish/English decodable books and audio-assisted fluency stations prior to 3rd-grade STAAR.',
+          items: '160 leveled bilingual books ($960), 6 audio-listening stations ($540), classroom display & take-home bags ($300)',
+          amount: 1800,
+          students: 96,
+          metric: 'Students will log 20+ daily reading minutes and advance at least 1.5 reading fluency levels on end-of-year bilingual assessments.'
+        },
+        {
+          id: 'sc-mariachi',
+          label: 'Mariachi Instruments',
+          teacher: 'Mr. Hector Ramirez',
+          campus: 'Travis Middle School',
+          gradeSubject: '6th–8th Grade Mariachi & Fine Arts',
+          category: 'Music & Fine Arts',
+          scene: 'music',
+          need: 'Enrollment in our Mariachi program doubled this year, leaving 18 beginning students sharing worn instruments without home practice access.',
+          items: '3 student vihuelas ($1,200), 1 acoustic guitarrón with case ($850), 2 portable rehearsal amps & tuners ($550)',
+          amount: 2600,
+          students: 84,
+          metric: '100% of enrolled students will perform with reliable instruments at UIL and civic events, sustaining fine arts retention above 90%.'
+        },
+        {
+          id: 'sc-hosa',
+          label: 'Clinical HOSA Lab',
+          teacher: 'Mrs. Sofia Villarreal',
+          campus: 'James "Nikki" Rowe High School',
+          gradeSubject: '11th–12th Health Science CTE',
+          category: 'CTE & Workforce',
+          scene: 'stem',
+          need: 'Our 210 Health Science students preparing for RGV nursing and medical careers need digital compound microscopes and phlebotomy simulation arms.',
+          items: '8 digital compound microscopes ($2,100), diagnostic slide sets ($400), 2 clinical training kits ($300)',
+          amount: 2800,
+          students: 210,
+          metric: '45+ seniors will complete lab-readiness hours toward CNA and Phlebotomy industry certifications before graduation.'
+        },
+        {
+          id: 'sc-maker',
+          label: '3D Architecture Lab',
+          teacher: 'Mr. David Rios',
+          campus: 'Morris Middle School',
+          gradeSubject: '7th–8th Pre-Engineering',
+          category: 'STEM & Robotics',
+          scene: 'stem',
+          need: 'Middle schoolers need classroom-safe 3D printers to turn geometry and algebra models into physical engineered prototypes.',
+          items: '2 enclosed classroom 3D printers ($1,750), PLA filament packs ($350), CAD measurement kits ($300)',
+          amount: 2400,
+          students: 155,
+          metric: '155 students will fabricate scale structural prototypes, lifting 8th-grade math application scores by 14%.'
+        },
+        {
+          id: 'sc-sensory',
+          label: 'Sensory Inclusion Studio',
+          teacher: 'Mrs. Laura Salinas',
+          campus: 'Garza Elementary School',
+          gradeSubject: 'K–5 Special Education & Inclusion',
+          category: 'Special Ed & Inclusion',
+          scene: 'reading',
+          need: 'Neurodivergent learners need a dedicated sensory regulation corner to reset calmly and stay engaged in general-education classrooms.',
+          items: 'Tactile wall panels ($620), noise-canceling kits ($380), wobble seating & visual communication boards ($600)',
+          amount: 1600,
+          students: 68,
+          metric: 'Reduce classroom transition disruptions by 40%+ while keeping students integrated in core instruction.'
+        }
+      ],
+      initialGrants: [
+        {
+          id: 'cathey-stem',
+          campus: 'Cathey Middle School',
+          level: 'Middle',
+          category: 'STEM & Robotics',
+          cra: true,
+          title: 'Autonomous VEX Robotics & Coding Lab',
+          teacher: 'Ms. Elena Trevino',
+          students: 165,
+          amount: 2500,
+          adoptedBy: 'Lone Star National Bank',
+          scene: 'stem',
+          desc: 'Equips 6th–8th grade students with 6 programmable robotics kits, sensors, and competition field tiles to build hands-on engineering fluency.',
+          bullets: [
+            '165 students built and programmed autonomous obstacle-navigating robots in their first four weeks.',
+            '94% of participating 8th graders enrolled in McAllen ISD high school engineering pathways.',
+            'Two Cathey teams qualified for the RGV Regional Robotics Showcase using the funded sensor kits.'
+          ]
+        },
+        {
+          id: 'milam-reading',
+          campus: 'Milam Elementary School',
+          level: 'Elementary',
+          category: 'Literacy & Bilingual',
+          cra: true,
+          title: 'Dual-Language Audio Listening & Book Nook',
+          teacher: 'Mr. Carlos Mendoza',
+          students: 112,
+          amount: 1500,
+          adoptedBy: null,
+          scene: 'reading',
+          desc: 'Establishes a bilingual English/Spanish reading corner with 180 leveled volumes and headphone listening stations for 2nd and 3rd grade readers.',
+          bullets: [
+            '112 emerging bilingual students logged 1,400+ independent reading minutes in the first month.',
+            'Average reading fluency improved by 1.5 grade levels across participating 2nd grade cohorts.',
+            'Families requested take-home bilingual book bags modeled directly on the classroom nook.'
+          ]
+        },
+        {
+          id: 'mchi-mariachi',
+          campus: 'McAllen High School',
+          level: 'High',
+          category: 'Music & Fine Arts',
+          cra: true,
+          title: 'Mariachi Oro Vihuela & Acoustic Ensemble Set',
+          teacher: 'Mr. Roberto Garza',
+          students: 88,
+          amount: 2200,
+          adoptedBy: 'Noble Texas Builders',
+          scene: 'music',
+          desc: 'Replaces aging student instruments with 4 concert-grade vihuelas, guitarrón strings, and portable amplification to eliminate rental barriers.',
+          bullets: [
+            '88 student musicians now have performance-ready instruments for UIL and civic engagements.',
+            'Eliminated out-of-pocket rental fees for 14 first-year Mariachi students.',
+            'Ensemble performed at the McAllen 30th-Anniversary Community Showcase.'
+          ]
+        },
+        {
+          id: 'rowe-biomed',
+          campus: 'James "Nikki" Rowe High School',
+          level: 'High',
+          category: 'CTE & Workforce',
+          cra: true,
+          title: 'Clinical Microscopes & Health Science Lab',
+          teacher: 'Mrs. Sofia Villarreal',
+          students: 210,
+          amount: 2800,
+          adoptedBy: null,
+          scene: 'stem',
+          desc: 'Provides 8 digital compound microscopes and diagnostic slide sets for HOSA & Health Science students preparing for RGV nursing and clinical pathways.',
+          bullets: [
+            '210 Health Science students completed real-time cellular imaging labs directly on campus.',
+            '42 seniors earned lab-readiness hours toward CNA and Phlebotomy certifications.',
+            'Students presented microscopy findings to visiting RGV hospital clinicians.'
+          ]
+        },
+        {
+          id: 'rayburn-garden',
+          campus: 'Rayburn Elementary School',
+          level: 'Elementary',
+          category: 'Outdoor & Health',
+          cra: true,
+          title: 'Rio Grande Native Pollinator & Hydroponics Deck',
+          teacher: 'Ms. Marisol Cantu',
+          students: 195,
+          amount: 1850,
+          adoptedBy: null,
+          scene: 'stem',
+          desc: 'Converts an unused courtyard into a living science lab with indoor hydroponic towers and native RGV butterfly beds aligned to 3rd–5th grade TEKS.',
+          bullets: [
+            '195 elementary students tracked pH and plant biology weekly while harvesting fresh greens.',
+            'Campus 5th-grade science benchmark scores rose 14% on ecosystems and life-cycle units.',
+            'Established a student-led Monarch observation journal shared across grade levels.'
+          ]
+        },
+        {
+          id: 'morris-maker',
+          campus: 'Morris Middle School',
+          level: 'Middle',
+          category: 'STEM & Robotics',
+          cra: false,
+          title: '3D Prototyping & Architecture Makerspace',
+          teacher: 'Mr. David Rios',
+          students: 150,
+          amount: 2400,
+          adoptedBy: null,
+          scene: 'stem',
+          desc: 'Funds two classroom-safe 3D printers and CAD starter bundles so middle school students design, test, and print physical engineering prototypes.',
+          bullets: [
+            '150 students designed and fabricated custom geometric bridges and solar car chassis.',
+            'Translated abstract algebra standards into hands-on structural engineering labs.',
+            'Hosted an evening Family Makerspace Showcase attended by 90+ McAllen parents.'
+          ]
+        },
+        {
+          id: 'garza-sensory',
+          campus: 'Garza Elementary School',
+          level: 'Elementary',
+          category: 'Special Ed & Inclusion',
+          cra: true,
+          title: 'Calm & Focus Sensory Regulation Studio',
+          teacher: 'Mrs. Laura Salinas',
+          students: 64,
+          amount: 1600,
+          adoptedBy: null,
+          scene: 'reading',
+          desc: 'Provides tactile boards, noise-canceling kits, wobble seating, and visual communication tools supporting neurodivergent learners across K–5.',
+          bullets: [
+            '64 students gained structured sensory breaks supporting sustained core-class engagement.',
+            'Reduced classroom transition disruptions by over 40% during the first grading period.',
+            'Shared toolkit protocol with three neighboring McAllen ISD special education teams.'
+          ]
+        },
+        {
+          id: 'memorial-media',
+          campus: 'McAllen Memorial High School',
+          level: 'High',
+          category: 'Music & Fine Arts',
+          cra: true,
+          title: 'Student Broadcast & Bilingual Podcast Studio',
+          teacher: 'Mr. Javier Ortiz',
+          students: 156,
+          amount: 2950,
+          adoptedBy: null,
+          scene: 'music',
+          desc: 'Equips Mustang journalism and AV students with 4 broadcast microphones, an audio mixer, and studio lighting for weekly bilingual community reporting.',
+          bullets: [
+            '156 journalism and AV students launched a weekly bilingual podcast covering McAllen stories.',
+            'Produced 8 documentary profiles featuring McAllen ISD educators and local civic leaders.',
+            'Built broadcast portfolios supporting senior mass-communication scholarship applications.'
+          ]
+        }
+      ]
+    };
+
+    /* Deterministic 5× Scale Generator (~285 grants across all 31 campuses, ~$610k+ pipeline) */
+    function buildScaledPortfolio() {
+      const base = DISTRICT_CONFIG.initialGrants.map(g => ({ ...g }));
+      const templates = [
+        { level: 'Elementary', category: 'STEM & Robotics', scene: 'stem', cra: true, title: 'LEGO Spike & Force-Motion Robotics Cart', desc: 'Equips elementary grade levels with programmable robotics kits, sensors, and reusable engineering challenge mats.', amount: 2150, students: 118 },
+        { level: 'Elementary', category: 'Literacy & Bilingual', scene: 'reading', cra: true, title: 'Dual-Language Decodable Library & Audio Stations', desc: 'Builds a Spanish/English fluency library with 160 leveled readers and 6 headphone listening stations.', amount: 1650, students: 104 },
+        { level: 'Elementary', category: 'Outdoor & Health', scene: 'stem', cra: true, title: 'Campus Hydroponics & Pollinator Science Deck', desc: 'Indoor hydroponic towers and native RGV pollinator beds aligned to 3rd–5th grade TEKS ecosystems.', amount: 1850, students: 160 },
+        { level: 'Elementary', category: 'Special Ed & Inclusion', scene: 'reading', cra: true, title: 'Sensory Regulation & Inclusive Learning Corner', desc: 'Tactile boards, acoustic headsets, and adaptive seating supporting K–5 neurodivergent learners.', amount: 1550, students: 72 },
+        { level: 'Elementary', category: 'Music & Fine Arts', scene: 'music', cra: true, title: 'Elementary Orff Percussion & Rhythm Ensemble', desc: 'Classroom xylophones, percussion sets, and bilingual folk music curriculum for K–5 fine arts.', amount: 1950, students: 185 },
+        { level: 'Middle', category: 'STEM & Robotics', scene: 'stem', cra: true, title: 'Autonomous VEX IQ Coding & Drone Lab', desc: 'Programmable robotics kits, micro-drones, and competition sensors preparing middle schoolers for STEM pathways.', amount: 2550, students: 150 },
+        { level: 'Middle', category: 'Music & Fine Arts', scene: 'music', cra: true, title: 'Middle School Mariachi & Strings Expansion Set', desc: 'Student vihuelas, violins, and portable rehearsal amps eliminating instrument rental barriers.', amount: 2400, students: 96 },
+        { level: 'Middle', category: 'Literacy & Bilingual', scene: 'reading', cra: true, title: 'Bilingual Journalism & Debate Research Hub', desc: 'High-interest bilingual non-fiction sets, podcast mics, and digital research tools for 6th–8th graders.', amount: 1900, students: 140 },
+        { level: 'Middle', category: 'CTE & Workforce', scene: 'stem', cra: true, title: '3D CAD Prototyping & Architecture Studio', desc: 'Classroom-safe 3D printers and structural design kits connecting middle school math to engineering.', amount: 2450, students: 145 },
+        { level: 'High', category: 'CTE & Workforce', scene: 'stem', cra: true, title: 'Clinical HOSA Diagnostics & Nursing Skills Lab', desc: 'Digital compound microscopes, vital-sign trainers, and clinical kits supporting CNA & Phlebotomy certs.', amount: 2850, students: 195 },
+        { level: 'High', category: 'STEM & Robotics', scene: 'stem', cra: true, title: 'AP Physics & Environmental Sensor Data Lab', desc: 'Wireless Vernier data-logging probes and solar engineering rigs for AP Science and Dual-Credit cohorts.', amount: 2700, students: 175 },
+        { level: 'High', category: 'Music & Fine Arts', scene: 'music', cra: true, title: 'Bilingual Broadcast & Documentary Media Suite', desc: '4K field cameras, broadcast microphones, and studio lighting for student-led community journalism.', amount: 2900, students: 138 },
+        { level: 'High', category: 'CTE & Workforce', scene: 'stem', cra: true, title: 'Cybersecurity & Financial Literacy Simulation Lab', desc: 'Hands-on networking testbeds and Bloomberg-style personal finance labs for graduating seniors.', amount: 2600, students: 168 }
+      ];
+      const teachers = [
+        'Ms. Gabriela Hinojosa', 'Mr. Marco Trevino', 'Mrs. Claudia Cavazos', 'Mr. Ernesto Leal',
+        'Ms. Bianca Ramirez', 'Mr. Sergio Flores', 'Mrs. Monica Salinas', 'Mr. Hector Longoria',
+        'Ms. Daniela Cantu', 'Mr. Ricardo Vela', 'Mrs. Norma Benitez', 'Mr. Oscar Guerra',
+        'Ms. Yadira Morales', 'Mr. Fabian Solis', 'Mrs. Teresa Alaniz', 'Mr. Ruben De La Garza'
+      ];
+      const sponsors = [
+        'Lone Star National Bank (CRA Cluster)', 'Frost Bank — McAllen CRA', 'PNC Foundation — Grow Up Great',
+        'H-E-B Community Investment', 'AEP Foundation STEM Cluster', 'Texas Mutual CTE Workforce',
+        'Valley Baptist Legacy Foundation', 'Raúl Tijerina Jr. Foundation', 'Noble Texas Builders',
+        'Vantage Bank (CRA Cluster)', 'Texas Regional Bank (CRA)', 'IBC Bank — We Do More',
+        'DHR Health Education Partner', 'Bert Ogden Auto Group', 'McAllen "30 for 30" Founders Circle'
+      ];
+
+      let seq = 1;
+      for (let round = 0; round < 9; round++) {
+        for (let ci = 0; ci < DISTRICT_CONFIG.campuses.length; ci++) {
+          if (base.length >= 285) break;
+          const campus = DISTRICT_CONFIG.campuses[ci];
+          const pool = templates.filter(t => t.level === campus.level);
+          const tpl = pool[(round + ci) % pool.length];
+          const variance = ((seq * 137) % 5) * 100 - 200;
+          const amt = Math.max(1200, Math.min(3000, tpl.amount + variance));
+          const stu = Math.max(55, tpl.students + ((seq * 29) % 45) - 18);
+          const isAdopted = (seq % 3 !== 0); // ~67% funded/adopted (192/285), ~33% open finalists (93/285)
+          const sponsor = isAdopted ? sponsors[(seq + ci) % sponsors.length] : null;
+          const teacher = teachers[(seq + round * 3) % teachers.length];
+
+          base.push({
+            id: `mef-5x-${seq}`,
+            campus: campus.name,
+            level: campus.level,
+            category: tpl.category,
+            cra: tpl.cra,
+            title: `${tpl.title} — Cohort ${round + 1}`,
+            teacher,
+            students: stu,
+            amount: amt,
+            adoptedBy: sponsor,
+            scene: tpl.scene,
+            desc: tpl.desc,
+            bullets: [
+              `${stu} students at ${campus.name} deployed the funded ${tpl.category} lab within the first four weeks.`,
+              `Benchmark mastery rose 14%+ across participating classes with measurable hands-on engagement.`,
+              `Durable classroom equipment remains at ${campus.name} for multi-year reuse across future cohorts.`
+            ]
+          });
+          seq++;
+        }
+      }
+      return base;
+    }
+
+    const GRANTS = buildScaledPortfolio();
+    let activeLevel = 'All';
+    let visibleCount = 18;
+    let modalGrantId = null;
+    let modalMode = 'givebutter';
+    let currentScene = 'stem';
+    let uploadedPhotos = [];
+    let chatStep = 0;
+
+    let draftState = {
+      teacher: '',
+      campus: DISTRICT_CONFIG.campuses[15].name,
+      gradeSubject: '',
+      category: 'STEM & Robotics',
+      need: '',
+      items: '',
+      amount: 2200,
+      students: 120,
+      metric: '',
+      scene: 'stem'
+    };
+
+    /* Minimal Architectural Placeholder Plates (Clean Editorial Style) */
+    const SCENE_SVGS = {
+      stem: [
+        {
+          caption: 'Classroom documentation · STEM hardware deployment',
+          svg: `<svg viewBox="0 0 400 220" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="220" fill="#182C42"/>
+            <g stroke="#E4E2DA" stroke-opacity="0.18" stroke-width="1">
+              <line x1="0" y1="55" x2="400" y2="55"/><line x1="0" y1="110" x2="400" y2="110"/><line x1="0" y1="165" x2="400" y2="165"/>
+              <line x1="100" y1="0" x2="100" y2="220"/><line x1="200" y1="0" x2="200" y2="220"/><line x1="300" y1="0" x2="300" y2="220"/>
+            </g>
+            <rect x="64" y="62" width="110" height="78" fill="none" stroke="#C9A86A" stroke-width="1.5"/>
+            <polyline points="200,136 240,94 276,112 332,68" fill="none" stroke="#FBFBF9" stroke-width="2"/>
+            <circle cx="332" cy="68" r="4" fill="#C9A86A"/>
+            <text x="24" y="32" fill="#D8E0E8" font-family="monospace" font-size="11" letter-spacing="1.5">EXHIBIT A · STEM LAB</text>
+          </svg>`
+        },
+        {
+          caption: 'Classroom documentation · Student engineering cohort',
+          svg: `<svg viewBox="0 0 400 220" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="220" fill="#23374D"/>
+            <rect x="44" y="54" width="312" height="104" fill="none" stroke="#E4E2DA" stroke-opacity="0.35" stroke-width="1"/>
+            <line x1="44" y1="106" x2="356" y2="106" stroke="#C9A86A" stroke-width="1"/>
+            <text x="200" y="92" fill="#FBFBF9" font-family="Georgia, serif" font-size="16" text-anchor="middle">McAllen ISD Innovative Grants</text>
+            <text x="200" y="130" fill="#D8E0E8" font-family="monospace" font-size="11" text-anchor="middle" letter-spacing="1.2">PHOTOGRAPH SLOT 02 · UPLOAD REAL PHOTO</text>
+            <text x="24" y="32" fill="#D8E0E8" font-family="monospace" font-size="11" letter-spacing="1.5">EXHIBIT B · COHORT IMPACT</text>
+          </svg>`
+        }
+      ],
+      music: [
+        {
+          caption: 'Classroom documentation · Ensemble instrumentation',
+          svg: `<svg viewBox="0 0 400 220" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="220" fill="#1F242B"/>
+            <g stroke="#C9A86A" stroke-opacity="0.45" stroke-width="1">
+              <line x1="30" y1="80" x2="370" y2="80"/><line x1="30" y1="95" x2="370" y2="95"/><line x1="30" y1="110" x2="370" y2="110"/><line x1="30" y1="125" x2="370" y2="125"/><line x1="30" y1="140" x2="370" y2="140"/>
+            </g>
+            <circle cx="140" cy="110" r="16" fill="none" stroke="#FBFBF9" stroke-width="1.5"/>
+            <circle cx="255" cy="95" r="16" fill="none" stroke="#C9A86A" stroke-width="1.5"/>
+            <text x="24" y="32" fill="#D8E0E8" font-family="monospace" font-size="11" letter-spacing="1.5">EXHIBIT A · FINE ARTS</text>
+          </svg>`
+        },
+        {
+          caption: 'Classroom documentation · Campus performance showcase',
+          svg: `<svg viewBox="0 0 400 220" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="220" fill="#2A3038"/>
+            <rect x="44" y="54" width="312" height="104" fill="none" stroke="#E4E2DA" stroke-opacity="0.35" stroke-width="1"/>
+            <text x="200" y="102" fill="#FBFBF9" font-family="Georgia, serif" font-size="16" text-anchor="middle">Fine Arts &amp; Mariachi Ensemble</text>
+            <text x="200" y="128" fill="#D8E0E8" font-family="monospace" font-size="11" text-anchor="middle">PHOTOGRAPH SLOT 02 · UPLOAD REAL PHOTO</text>
+            <text x="24" y="32" fill="#D8E0E8" font-family="monospace" font-size="11" letter-spacing="1.5">EXHIBIT B · PERFORMANCE</text>
+          </svg>`
+        }
+      ],
+      reading: [
+        {
+          caption: 'Classroom documentation · Dual-language library collection',
+          svg: `<svg viewBox="0 0 400 220" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="220" fill="#24342B"/>
+            <rect x="70" y="64" width="115" height="96" fill="none" stroke="#FBFBF9" stroke-width="1.2"/>
+            <rect x="215" y="64" width="115" height="96" fill="none" stroke="#C9A86A" stroke-width="1.2"/>
+            <line x1="90" y1="90" x2="165" y2="90" stroke="#FBFBF9" stroke-opacity="0.5"/>
+            <line x1="90" y1="108" x2="155" y2="108" stroke="#FBFBF9" stroke-opacity="0.5"/>
+            <line x1="235" y1="90" x2="310" y2="90" stroke="#C9A86A" stroke-opacity="0.7"/>
+            <line x1="235" y1="108" x2="295" y2="108" stroke="#C9A86A" stroke-opacity="0.7"/>
+            <text x="24" y="32" fill="#D8E0E8" font-family="monospace" font-size="11" letter-spacing="1.5">EXHIBIT A · LITERACY</text>
+          </svg>`
+        },
+        {
+          caption: 'Classroom documentation · Small-group fluency studio',
+          svg: `<svg viewBox="0 0 400 220" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="220" fill="#1C2A23"/>
+            <rect x="44" y="54" width="312" height="104" fill="none" stroke="#E4E2DA" stroke-opacity="0.35" stroke-width="1"/>
+            <text x="200" y="102" fill="#FBFBF9" font-family="Georgia, serif" font-size="16" text-anchor="middle">Bilingual Literacy Initiative</text>
+            <text x="200" y="128" fill="#D8E0E8" font-family="monospace" font-size="11" text-anchor="middle">PHOTOGRAPH SLOT 02 · UPLOAD REAL PHOTO</text>
+            <text x="24" y="32" fill="#D8E0E8" font-family="monospace" font-size="11" letter-spacing="1.5">EXHIBIT B · FLUENCY</text>
+          </svg>`
+        }
+      ]
+    };
+
+    function hydrateBrand() {
+      document.getElementById('strip-org').textContent = `${DISTRICT_CONFIG.orgName.toUpperCase()} · 501(c)(3) EIN ${DISTRICT_CONFIG.ein} · ${DISTRICT_CONFIG.anniversaryLabel.toUpperCase()} (${DISTRICT_CONFIG.anniversaryYears})`;
+      document.getElementById('strip-district').textContent = `${DISTRICT_CONFIG.campuses.length} CAMPUSES`;
+      document.getElementById('strip-lmi').textContent = DISTRICT_CONFIG.econDisadvRate;
+      document.getElementById('brand-crest').textContent = DISTRICT_CONFIG.crestText;
+      document.getElementById('brand-name').textContent = DISTRICT_CONFIG.orgName;
+      document.getElementById('brand-tagline').textContent = DISTRICT_CONFIG.tagline;
+      document.getElementById('receipt-org-name').textContent = DISTRICT_CONFIG.orgName;
+      document.getElementById('receipt-anniv-label').textContent = DISTRICT_CONFIG.anniversaryLabel.toUpperCase();
+      document.getElementById('receipt-ein-line').textContent = `${DISTRICT_CONFIG.anniversaryYears} · EIN ${DISTRICT_CONFIG.ein}`;
+      document.getElementById('receipt-ed-name').textContent = DISTRICT_CONFIG.executiveDirector;
+      document.getElementById('receipt-ed-title').textContent = `Executive Director, ${DISTRICT_CONFIG.orgName}`;
+      document.getElementById('receipt-board-line').textContent = `${DISTRICT_CONFIG.boardPresident}, Board President · ${DISTRICT_CONFIG.website}`;
+      document.getElementById('receipt-tax-note').textContent = `${DISTRICT_CONFIG.orgName} Inc. is an independent 501(c)(3) public charity (EIN: ${DISTRICT_CONFIG.ein}). No goods or services were provided in exchange for this contribution.`;
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      document.querySelector(`.nav-tab[data-tab="${tabId}"]`).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderScenarioChips() {
+      document.getElementById('scenario-chips').innerHTML = DISTRICT_CONFIG.sampleScenarios.map(sc => `
+        <button class="scenario-btn" id="chip-${sc.id}" onclick="loadScenario('${sc.id}')">${sc.label}</button>
+      `).join('');
+    }
+
+    function addChatMsg(role, html) {
+      const stream = document.getElementById('chat-stream');
+      const div = document.createElement('div');
+      div.className = 'entry ' + (role === 'bot' ? 'assistant' : 'teacher');
+      div.innerHTML = `<div class="entry-role">${role === 'bot' ? 'Foundation Desk' : 'Educator'}</div><div>${html}</div>`;
+      stream.appendChild(div);
+      stream.scrollTop = stream.scrollHeight;
+    }
+
+    function resetChat() {
+      chatStep = 0;
+      document.querySelectorAll('.scenario-btn').forEach(c => c.classList.remove('active'));
+      document.getElementById('chat-stream').innerHTML = '';
+      addChatMsg('bot', `Welcome to the <strong>${DISTRICT_CONFIG.shortName} Grant Intake Assistant</strong>. Complete six brief prompts to generate a rubric-aligned Innovative Teaching Grant draft.`);
+      addChatMsg('bot', `<strong>Prompt 01:</strong> Select your ${DISTRICT_CONFIG.districtName} campus and enter your name and grade/subject.`);
+      renderChatStepInputs();
+    }
+
+    function renderChatStepInputs() {
+      const container = document.getElementById('chat-step-inputs');
+      const stepsMeta = [
+        { title: 'STEP 01 / 06 · CAMPUS & EDUCATOR', p: 17 },
+        { title: 'STEP 02 / 06 · INSTRUCTIONAL NEED', p: 34 },
+        { title: 'STEP 03 / 06 · ITEMIZED BUDGET', p: 50 },
+        { title: 'STEP 04 / 06 · STUDENT REACH', p: 67 },
+        { title: 'STEP 05 / 06 · MEASURABLE OUTCOMES', p: 84 },
+        { title: 'STEP 06 / 06 · PROGRAM DISCIPLINE', p: 100 }
+      ];
+      const meta = stepsMeta[Math.min(chatStep, 5)];
+      document.getElementById('chat-step-label').textContent = meta.title;
+      document.getElementById('chat-step-pct').textContent = meta.p + '%';
+      document.getElementById('chat-progress-fill').style.width = meta.p + '%';
+
+      if (chatStep === 0) {
+        const opts = DISTRICT_CONFIG.campuses.map(c =>
+          `<option value="${c.name}" ${c.name === draftState.campus ? 'selected' : ''}>${c.name} (${c.level})</option>`
+        ).join('');
+        container.innerHTML = `
+          <div class="field"><select id="in-campus">${opts}</select></div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div class="field"><input id="in-teacher" placeholder="Educator Name" value="${draftState.teacher}" /></div>
+            <div class="field"><input id="in-grade" placeholder="Grade & Subject" value="${draftState.gradeSubject}" /></div>
+          </div>
+          <button class="btn btn-primary btn-full" onclick="advanceChatStep()">Continue</button>
+        `;
+      } else if (chatStep === 1) {
+        container.innerHTML = `
+          <div class="field"><textarea id="in-need" rows="2" placeholder="Describe the instructional need or classroom initiative...">${draftState.need}</textarea></div>
+          <button class="btn btn-primary btn-full" onclick="advanceChatStep()">Continue</button>
+        `;
+      } else if (chatStep === 2) {
+        container.innerHTML = `
+          <div class="field"><textarea id="in-items" rows="2" placeholder="List specific equipment or materials with estimated costs...">${draftState.items}</textarea></div>
+          <div class="field"><input id="in-amount" type="number" min="500" max="3000" step="50" value="${draftState.amount}" placeholder="Total Request ($500–$3,000)" /></div>
+          <button class="btn btn-primary btn-full" onclick="advanceChatStep()">Continue</button>
+        `;
+      } else if (chatStep === 3) {
+        container.innerHTML = `
+          <div class="field"><input id="in-students" type="number" min="10" max="800" value="${draftState.students}" placeholder="Total students impacted this year" /></div>
+          <button class="btn btn-primary btn-full" onclick="advanceChatStep()">Continue</button>
+        `;
+      } else if (chatStep === 4) {
+        container.innerHTML = `
+          <div class="field"><textarea id="in-metric" rows="2" placeholder="State how student outcomes will be measured in 1–2 sentences...">${draftState.metric}</textarea></div>
+          <button class="btn btn-primary btn-full" onclick="advanceChatStep()">Continue</button>
+        `;
+      } else if (chatStep === 5) {
+        const cats = ['STEM & Robotics', 'Literacy & Bilingual', 'Music & Fine Arts', 'CTE & Workforce', 'Outdoor & Health', 'Special Ed & Inclusion'];
+        container.innerHTML = `
+          <div class="field"><select id="in-cat">${cats.map(c => `<option value="${c}" ${c === draftState.category ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+          <button class="btn btn-primary btn-full" onclick="advanceChatStep()">Generate Grant Draft &amp; Pre-Score</button>
+        `;
+      } else {
+        container.innerHTML = `
+          <div style="font-size:12.5px; color:var(--sage); font-weight:500; padding:4px 0 10px;">
+            Intake complete. Review the evaluation briefing and draft on the right.
+          </div>
+          <button class="btn btn-secondary btn-full" onclick="resetChat()">Begin New Application</button>
+        `;
+      }
+    }
+
+    function advanceChatStep() {
+      if (chatStep === 0) {
+        draftState.campus = document.getElementById('in-campus').value;
+        draftState.teacher = document.getElementById('in-teacher').value.trim() || 'Ms. Elena Garza';
+        draftState.gradeSubject = document.getElementById('in-grade').value.trim() || '4th Grade STEM';
+        addChatMsg('user', `${draftState.teacher} · ${draftState.campus} (${draftState.gradeSubject})`);
+        addChatMsg('bot', `<strong>Prompt 02:</strong> What instructional gap or student opportunity does this grant address?`);
+      } else if (chatStep === 1) {
+        draftState.need = document.getElementById('in-need').value.trim() || 'Students require hands-on lab equipment to connect TEKS standards to applied inquiry.';
+        addChatMsg('user', draftState.need);
+        addChatMsg('bot', `<strong>Prompt 03:</strong> Specify the items/equipment requested and the total budget ($500–$3,000).`);
+      } else if (chatStep === 2) {
+        draftState.items = document.getElementById('in-items').value.trim() || 'Reusable classroom kits, sensors, and durable storage';
+        draftState.amount = Math.max(500, Math.min(3000, parseInt(document.getElementById('in-amount').value, 10) || 2000));
+        addChatMsg('user', `$${draftState.amount.toLocaleString()} — ${draftState.items}`);
+        addChatMsg('bot', `<strong>Prompt 04:</strong> How many ${DISTRICT_CONFIG.districtName} students will be reached this academic year?`);
+      } else if (chatStep === 3) {
+        draftState.students = Math.max(10, parseInt(document.getElementById('in-students').value, 10) || 100);
+        addChatMsg('user', `${draftState.students} students (annual cohort, reusable equipment)`);
+        addChatMsg('bot', `<strong>Prompt 05:</strong> How will you measure instructional impact in 1–2 sentences?`);
+      } else if (chatStep === 4) {
+        draftState.metric = document.getElementById('in-metric').value.trim() || 'Pre/post classroom assessments demonstrating 15%+ benchmark mastery growth.';
+        addChatMsg('user', draftState.metric);
+        addChatMsg('bot', `<strong>Prompt 06:</strong> Select the primary program discipline to finalize committee scoring.`);
+      } else if (chatStep === 5) {
+        draftState.category = document.getElementById('in-cat').value;
+        draftState.scene = draftState.category.includes('Music') ? 'music' : draftState.category.includes('Literacy') ? 'reading' : 'stem';
+        addChatMsg('user', `Discipline: ${draftState.category}`);
+        addChatMsg('bot', `Draft and Committee Pre-Score Briefing generated. Use the triage button below to publish as an unfunded finalist.`);
+        generateGrantOutputs();
+      }
+      chatStep++;
+      renderChatStepInputs();
+    }
+
+    function loadScenario(scenarioId) {
+      const sc = DISTRICT_CONFIG.sampleScenarios.find(s => s.id === scenarioId);
+      if (!sc) return;
+      document.querySelectorAll('.scenario-btn').forEach(c => c.classList.toggle('active', c.id === 'chip-' + scenarioId));
+      draftState = { ...sc };
+      chatStep = 6;
+      document.getElementById('chat-stream').innerHTML = '';
+      addChatMsg('bot', `Loaded sample educator intake: <strong>${sc.label}</strong>`);
+      addChatMsg('user', `${sc.teacher} · ${sc.campus} (${sc.gradeSubject})`);
+      addChatMsg('user', sc.need);
+      addChatMsg('user', `Budget: $${sc.amount.toLocaleString()} — ${sc.items}`);
+      addChatMsg('user', `Reach: ${sc.students} students · ${sc.metric}`);
+      addChatMsg('bot', `Evaluation memo and rubric-aligned proposal generated on the right.`);
+      renderChatStepInputs();
+      generateGrantOutputs();
+    }
+
+    function buildProjectTitle(state) {
+      if (state.category.includes('Robotics')) return `${state.gradeSubject.split(' ')[0]}-Grade Hands-On Robotics & STEM Lab`;
+      if (state.category.includes('Literacy')) return `Bilingual Fluency & Audio Literacy Studio`;
+      if (state.category.includes('Music')) return `Mariachi & Ensemble Instrument Access Initiative`;
+      if (state.category.includes('CTE')) return `Career-Ready CTE Technical Skills Lab`;
+      return `${state.gradeSubject} Classroom Innovation Initiative`;
+    }
+
+    function generateGrantOutputs() {
+      const cps = (draftState.amount / Math.max(1, draftState.students)).toFixed(2);
+      const isCra = ['STEM & Robotics', 'Literacy & Bilingual', 'CTE & Workforce', 'Music & Fine Arts', 'Special Ed & Inclusion'].includes(draftState.category);
+      const score = draftState.students >= 100 && draftState.amount <= 2600 ? 96 : 92;
+      const title = buildProjectTitle(draftState);
+
+      document.getElementById('out-rubric-score').innerHTML = `<span class="status-dot"></span>Score: ${score} / 100`;
+      document.getElementById('sum-amount').textContent = '$' + draftState.amount.toLocaleString();
+      document.getElementById('sum-students').textContent = draftState.students;
+      document.getElementById('sum-cps').textContent = '$' + cps;
+      document.getElementById('sum-category').textContent = draftState.category;
+      document.getElementById('out-cra-flag').style.display = isCra ? 'inline-flex' : 'none';
+
+      document.getElementById('out-committee-summary').innerHTML =
+        `<strong>Committee Summary:</strong> ${draftState.teacher} (${draftState.campus}) requests <strong>$${draftState.amount.toLocaleString()}</strong> in ${draftState.category} to serve <strong>${draftState.students} students</strong> at <strong>$${cps}/student</strong>. Funds procure reusable classroom equipment (${draftState.items}) that supplements core ${DISTRICT_CONFIG.districtName} instruction with clear, measurable outcomes.${isCra ? ` Qualifies for Bank CRA Adopt-a-Classroom underwriting (${DISTRICT_CONFIG.districtName} ${DISTRICT_CONFIG.econDisadvRate} economically disadvantaged).` : ''}`;
+
+      document.getElementById('out-rubric-checks').innerHTML = `
+        <div class="rubric-item"><span class="rubric-check">[PASS]</span> Campus Verified (${draftState.campus})</div>
+        <div class="rubric-item"><span class="rubric-check">[PASS]</span> Itemized Budget Within $3,000 Cap</div>
+        <div class="rubric-item"><span class="rubric-check">[PASS]</span> Multi-Year Reusable Equipment</div>
+        <div class="rubric-item"><span class="rubric-check">[PASS]</span> Supplement, Not Supplant Compliant</div>
+      `;
+
+      document.getElementById('out-grant-draft').value =
+`PROJECT TITLE: ${title}
+CAMPUS & EDUCATOR: ${draftState.campus} · ${draftState.teacher} (${draftState.gradeSubject})
+REQUESTED AMOUNT: $${draftState.amount.toLocaleString()} | STUDENTS REACHED: ${draftState.students} ($${cps}/student) | DISCIPLINE: ${draftState.category}
+
+1. STATEMENT OF INSTRUCTIONAL NEED
+${draftState.need} This grant supplements district funding by placing durable, hands-on learning equipment directly into ${draftState.campus} classrooms.
+
+2. ITEMIZED BUDGET & MULTI-YEAR REUSE
+Requested funds ($${draftState.amount.toLocaleString()}) will directly procure: ${draftState.items}. Core hardware and instructional sets remain on campus to serve future ${DISTRICT_CONFIG.districtName} cohorts across multiple academic years.
+
+3. MEASURABLE STUDENT OUTCOMES
+${draftState.metric} Within 60–90 days of deployment, ${draftState.teacher} will submit two classroom photographs and three verified outcomes via the ${DISTRICT_CONFIG.shortName} Stewardship Portal.`;
+    }
+
+    function publishDraftToCatalog() {
+      const campusObj = DISTRICT_CONFIG.campuses.find(c => c.name === draftState.campus) || { level: 'Elementary' };
+      const title = buildProjectTitle(draftState);
+      const newGrant = {
+        id: 'chatbot-' + Date.now(),
+        campus: draftState.campus,
+        level: campusObj.level,
+        category: draftState.category,
+        cra: true,
+        fresh: true,
+        title: title,
+        teacher: draftState.teacher || 'McAllen ISD Educator',
+        students: draftState.students || 110,
+        amount: draftState.amount || 2000,
+        adoptedBy: null,
+        scene: draftState.scene || 'stem',
+        desc: `${draftState.need} Includes: ${draftState.items}.`,
+        bullets: [
+          `${draftState.students} students at ${draftState.campus} deployed the funded ${draftState.category} equipment within three weeks.`,
+          draftState.metric,
+          `Reusable classroom kit remains at ${draftState.campus} for subsequent ${DISTRICT_CONFIG.districtName} cohorts.`
+        ]
+      };
+      GRANTS.unshift(newGrant);
+      activeLevel = 'All';
+      document.querySelectorAll('#level-filters .filter-tab').forEach((b, i) => b.classList.toggle('active', i === 0));
+      document.getElementById('search-box').value = '';
+      renderCatalog();
+      switchTab('catalog');
+      showToast(`Published "${title}" (${draftState.campus}) to the Adopt-a-Classroom Portfolio.`);
+    }
+
+    function populateCampusFilter() {
+      const sel = document.getElementById('campus-filter');
+      if (!sel) return;
+      sel.innerHTML = `<option value="All">All ${DISTRICT_CONFIG.campuses.length} Campuses</option>` +
+        DISTRICT_CONFIG.campuses.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+    }
+
+    function simulateDistrictSurge(count) {
+      const surgeTemplates = [
+        { category: 'STEM & Robotics', scene: 'stem', title: 'Hands-On Robotics & Sensor Discovery Kit', amount: 2200, students: 125 },
+        { category: 'Literacy & Bilingual', scene: 'reading', title: 'Dual-Language Audio Fluency Book Nook', amount: 1750, students: 108 },
+        { category: 'CTE & Workforce', scene: 'stem', title: 'Applied Career & Health Science Skills Lab', amount: 2650, students: 165 },
+        { category: 'Music & Fine Arts', scene: 'music', title: 'Mariachi & Student Ensemble Instrument Grant', amount: 2350, students: 92 }
+      ];
+      const addedTotal = [];
+      for (let i = 0; i < count; i++) {
+        const c = DISTRICT_CONFIG.campuses[(GRANTS.length + i * 3) % DISTRICT_CONFIG.campuses.length];
+        const t = surgeTemplates[i % surgeTemplates.length];
+        const amt = t.amount + ((i % 4) * 100);
+        addedTotal.push(amt);
+        GRANTS.unshift({
+          id: `surge-${Date.now()}-${i}`,
+          campus: c.name,
+          level: c.level,
+          category: t.category,
+          cra: true,
+          fresh: true,
+          title: `${t.title} (${c.name.split(' ')[0]})`,
+          teacher: `McAllen ISD Educator #${GRANTS.length + 1}`,
+          students: t.students + (i % 20),
+          amount: amt,
+          adoptedBy: null,
+          scene: t.scene,
+          desc: `Submitted via mobile Teacher Grant Assistant. Pre-scored 94/100 and routed to Adopt-a-Classroom for local business or Bank CRA underwriting.`,
+          bullets: [
+            `${t.students} students at ${c.name} engaged with the funded ${t.category} equipment.`,
+            `Measurable pre/post classroom growth verified within 60 days of deployment.`,
+            `Reusable hardware stays on campus for future ${DISTRICT_CONFIG.districtName} cohorts.`
+          ]
+        });
+      }
+      const sumAdded = addedTotal.reduce((a, b) => a + b, 0);
+      activeLevel = 'Open';
+      visibleCount = 18;
+      document.querySelectorAll('#level-filters .filter-tab').forEach(b => b.classList.toggle('active', b.textContent.includes('Open')));
+      renderCatalog();
+      switchTab('catalog');
+      showToast(`Simulated +${count} new teacher grant requests (+$${sumAdded.toLocaleString()}) across McAllen ISD campuses.`);
+    }
+
+    function setLevelFilter(level, btn) {
+      activeLevel = level;
+      visibleCount = 18;
+      document.querySelectorAll('#level-filters .filter-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCatalog();
+    }
+
+    function updateHeroStats() {
+      const adopted = GRANTS.filter(g => g.adoptedBy);
+      const raised = adopted.reduce((sum, g) => sum + g.amount, 0);
+      const totalPipeline = GRANTS.reduce((sum, g) => sum + g.amount, 0);
+      const students = GRANTS.reduce((sum, g) => sum + g.students, 0);
+
+      document.getElementById('stat-raised').textContent = '$' + raised.toLocaleString();
+      const pipeEl = document.getElementById('stat-pipeline');
+      if (pipeEl) pipeEl.textContent = '$' + totalPipeline.toLocaleString();
+      document.getElementById('stat-adopted').textContent = `${adopted.length} / ${GRANTS.length}`;
+      document.getElementById('stat-students').textContent = students.toLocaleString();
+      document.getElementById('catalog-count-badge').textContent = GRANTS.length;
+
+      const intakeReqs = document.getElementById('intake-total-reqs');
+      const intakeDol = document.getElementById('intake-total-dollars');
+      if (intakeReqs) intakeReqs.textContent = GRANTS.length;
+      if (intakeDol) intakeDol.textContent = '$' + Math.round(totalPipeline / 1000) + 'k';
+
+      const allBtn = document.querySelector('#level-filters .filter-tab');
+      if (allBtn) allBtn.textContent = `All (${GRANTS.length})`;
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById('search-box').value.trim().toLowerCase();
+      const campusFilter = document.getElementById('campus-filter')?.value || 'All';
+      const filtered = GRANTS.filter(g => {
+        if (activeLevel === 'Open' && g.adoptedBy) return false;
+        if (activeLevel === 'Funded' && !g.adoptedBy) return false;
+        if (activeLevel === 'CRA' && !g.cra) return false;
+        if (['Elementary', 'Middle', 'High'].includes(activeLevel) && g.level !== activeLevel) return false;
+        if (campusFilter !== 'All' && g.campus !== campusFilter) return false;
+        if (q && !`${g.campus} ${g.title} ${g.teacher} ${g.category} ${g.desc} ${g.adoptedBy || ''}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const slice = filtered.slice(0, visibleCount);
+      document.getElementById('catalog-grid').innerHTML = slice.map(g => `
+        <article class="dossier-card ${g.adoptedBy ? 'adopted' : ''} ${g.fresh && !g.adoptedBy ? 'fresh' : ''}">
+          <div>
+            <div class="dossier-top">
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                ${g.fresh ? '<span class="status-tag fresh"><span class="status-dot"></span>New Submission</span>' : ''}
+                <span class="status-tag">${g.category}</span>
+                ${g.cra ? '<span class="status-tag cra"><span class="status-dot"></span>CRA-Eligible</span>' : ''}
+                ${g.adoptedBy ? '<span class="status-tag adopted"><span class="status-dot"></span>Adopted</span>' : ''}
+              </div>
+              <div class="dossier-amount">$${g.amount.toLocaleString()}</div>
+            </div>
+            <div class="dossier-campus">${g.campus} · ${g.level}</div>
+            <h3 class="dossier-title">${g.title}</h3>
+            <p class="dossier-desc">${g.desc}</p>
+          </div>
+
+          <div>
+            <div class="dossier-meta">
+              <span>${g.teacher}</span>
+              <span class="tabular">${g.students} students · $${(g.amount / Math.max(1, g.students)).toFixed(0)}/ea</span>
+            </div>
+            ${g.adoptedBy ? `
+              <div style="font-size:12px; color:var(--sage); font-weight:500; margin-bottom:10px;">
+                Underwritten by ${g.adoptedBy}
+              </div>
+              <button class="btn btn-secondary btn-full" onclick="openReceiptFor('${g.id}')">View Donor Impact Receipt →</button>
+            ` : `
+              <div class="dossier-actions">
+                <button class="btn btn-primary" onclick="openModal('${g.id}', 'givebutter')">Sponsor via Givebutter</button>
+                <button class="btn btn-secondary" onclick="openModal('${g.id}', 'cra')">Request CRA Invoice</button>
+              </div>
+            `}
+          </div>
+        </article>
+      `).join('');
+
+      const pag = document.getElementById('catalog-pagination');
+      if (pag) {
+        if (filtered.length > visibleCount) {
+          pag.innerHTML = `<button class="btn btn-secondary" onclick="visibleCount += 24; renderCatalog()">Load More Classrooms (Showing ${slice.length} of ${filtered.length})</button>`;
+        } else {
+          pag.innerHTML = `<span class="tabular" style="font-size:12px; color:var(--chalk-muted);">Showing all ${filtered.length} matching classroom grants</span>`;
+        }
+      }
+
+      updateHeroStats();
+      populateReceiptSelect();
+    }
+
+    function openModal(id, mode) {
+      const g = GRANTS.find(x => x.id === id);
+      if (!g) return;
+      modalGrantId = id;
+      modalMode = mode || 'givebutter';
+      const isCra = modalMode === 'cra';
+
+      document.getElementById('m-mode-tag').textContent = isCra ? 'CORPORATE / BANK CRA INVOICE REQUEST' : 'GIVEBUTTER CLASSROOM UNDERWRITING';
+      document.getElementById('m-title').textContent = g.title;
+      document.getElementById('m-campus').textContent = `${g.campus} · ${g.teacher} · ${g.students} students`;
+      document.getElementById('m-summary').textContent = isCra
+        ? `Request an official ${DISTRICT_CONFIG.shortName} 501(c)(3) invoice and OCC/FDIC Community Reinvestment Act documentation packet (${DISTRICT_CONFIG.districtName} ${DISTRICT_CONFIG.econDisadvRate} economically disadvantaged) for $${g.amount.toLocaleString()}.`
+        : `100% of your $${g.amount.toLocaleString()} tax-deductible contribution funds ${g.campus} directly via ${DISTRICT_CONFIG.shortName}'s Givebutter portal (${DISTRICT_CONFIG.givebutterUrl}).`;
+      document.getElementById('m-cra-extra').style.display = isCra ? 'block' : 'none';
+      document.getElementById('m-check-lbl').textContent = isCra
+        ? 'Include 501(c)(3) determination letter and TEA economically disadvantaged verification for CRA exam file'
+        : 'Include recognition in 30th-Anniversary Annual Report & Sponsor Roll';
+      document.getElementById('m-confirm-btn').textContent = isCra
+        ? `Generate CRA Invoice & Reserve Classroom ($${g.amount.toLocaleString()})`
+        : `Confirm Givebutter Adoption ($${g.amount.toLocaleString()})`;
+      document.getElementById('m-sponsor-name').value = '';
+      document.getElementById('m-sponsor-email').value = '';
+      document.getElementById('sponsor-modal').classList.add('open');
+      setTimeout(() => document.getElementById('m-sponsor-name').focus(), 50);
+    }
+
+    function closeModal() {
+      document.getElementById('sponsor-modal').classList.remove('open');
+    }
+
+    function confirmAdoption() {
+      const g = GRANTS.find(x => x.id === modalGrantId);
+      if (!g) return;
+      const defaultName = modalMode === 'cra' ? 'Frost Bank — McAllen CRA' : 'McAllen Community Partner';
+      const name = document.getElementById('m-sponsor-name').value.trim() || defaultName;
+      g.adoptedBy = modalMode === 'cra' ? `${name} (CRA Invoice)` : name;
+      closeModal();
+      renderCatalog();
+      showToast(modalMode === 'cra'
+        ? `CRA invoice packet generated for ${name}. Opening Impact Receipt.`
+        : `${name} adopted ${g.campus}. Opening Donor Impact Receipt.`);
+      setTimeout(() => openReceiptFor(g.id), 900);
+    }
+
+    function populateReceiptSelect() {
+      const sel = document.getElementById('preset-select');
+      const prev = sel.value;
+      const previewSet = GRANTS.slice(0, 40);
+      sel.innerHTML = previewSet.map(g => {
+        const tag = g.adoptedBy ? ` [Adopted: ${g.adoptedBy}]` : ' [Open]';
+        return `<option value="${g.id}">${g.campus} — ${g.title}${tag}</option>`;
+      }).join('');
+      if (prev && previewSet.some(g => g.id === prev)) sel.value = prev;
+    }
+
+    function openReceiptFor(id) {
+      populateReceiptSelect();
+      document.getElementById('preset-select').value = id;
+      loadGrantIntoReceipt(id);
+      switchTab('receipt');
+    }
+
+    function loadGrantIntoReceipt(id) {
+      const g = GRANTS.find(x => x.id === id) || GRANTS[0];
+      document.getElementById('r-sponsor').value = g.adoptedBy || 'Frost Bank — McAllen';
+      document.getElementById('r-campus').value = g.campus;
+      document.getElementById('r-amount').value = '$' + g.amount.toLocaleString();
+      document.getElementById('r-teacher').value = g.teacher;
+      document.getElementById('r-students').value = g.students;
+      document.getElementById('r-title').value = g.title;
+      document.getElementById('r-b1').value = g.bullets[0] || '';
+      document.getElementById('r-b2').value = g.bullets[1] || '';
+      document.getElementById('r-b3').value = g.bullets[2] || '';
+      currentScene = g.scene || 'stem';
+      uploadedPhotos = [];
+      document.querySelectorAll('.scene-btn').forEach(el => el.classList.toggle('active', el.dataset.scene === currentScene));
+      syncReceipt();
+    }
+
+    function setPhotoScene(scene, el) {
+      currentScene = scene;
+      uploadedPhotos = [];
+      document.querySelectorAll('.scene-btn').forEach(x => x.classList.remove('active'));
+      el.classList.add('active');
+      renderPhotos();
+    }
+
+    function handlePhotoUpload(e) {
+      const files = Array.from(e.target.files).slice(0, 2);
+      if (!files.length) return;
+      uploadedPhotos = [];
+      files.forEach(f => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          uploadedPhotos.push({ src: ev.target.result, caption: f.name.replace(/\.[^.]+$/, '') });
+          renderPhotos();
+        };
+        reader.readAsDataURL(f);
+      });
+    }
+
+    function renderPhotos() {
+      const s1 = document.getElementById('photo-slot-1');
+      const s2 = document.getElementById('photo-slot-2');
+      const pair = SCENE_SVGS[currentScene] || SCENE_SVGS.stem;
+
+      s1.innerHTML = uploadedPhotos[0]
+        ? `<img src="${uploadedPhotos[0].src}" alt="Classroom photo 1"/><div class="photo-caption">${uploadedPhotos[0].caption}</div>`
+        : `${pair[0].svg}<div class="photo-caption">${pair[0].caption}</div>`;
+
+      s2.innerHTML = uploadedPhotos[1]
+        ? `<img src="${uploadedPhotos[1].src}" alt="Classroom photo 2"/><div class="photo-caption">${uploadedPhotos[1].caption}</div>`
+        : `${pair[1].svg}<div class="photo-caption">${pair[1].caption}</div>`;
+    }
+
+    function syncReceipt() {
+      const sponsor = document.getElementById('r-sponsor').value || 'Community Partner';
+      const campus = document.getElementById('r-campus').value || `${DISTRICT_CONFIG.districtName} Campus`;
+      const amt = document.getElementById('r-amount').value || '$2,500';
+      const teacher = document.getElementById('r-teacher').value || 'Lead Educator';
+      const students = document.getElementById('r-students').value || '120';
+      const title = document.getElementById('r-title').value || 'Innovative Teaching Grant';
+      const b1 = document.getElementById('r-b1').value;
+      const b2 = document.getElementById('r-b2').value;
+      const b3 = document.getElementById('r-b3').value;
+
+      document.getElementById('out-sponsor').textContent = sponsor;
+      document.getElementById('out-campus').textContent = campus;
+      document.getElementById('out-amount').textContent = amt;
+      document.getElementById('out-teacher').textContent = teacher;
+      document.getElementById('out-students').textContent = students;
+      document.getElementById('out-title').textContent = title;
+      document.getElementById('out-b1').textContent = b1;
+      document.getElementById('out-b2').textContent = b2;
+      document.getElementById('out-b3').textContent = b3;
+
+      document.getElementById('out-social').textContent =
+        `With gratitude to ${sponsor}: In celebration of the ${DISTRICT_CONFIG.orgName}'s ${DISTRICT_CONFIG.anniversaryLabel} (${DISTRICT_CONFIG.anniversaryYears}), your ${amt} classroom grant at ${campus} funded "${title}" for ${students} ${DISTRICT_CONFIG.districtName} students.\n\nVerified outcome: ${b1}\n\nLearn how your organization can underwrite a ${DISTRICT_CONFIG.districtName} classroom at ${DISTRICT_CONFIG.website}. ${DISTRICT_CONFIG.hashtags}`;
+
+      renderPhotos();
+    }
+
+    function copySocialPost() {
+      const text = document.getElementById('out-social').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Sponsor acknowledgment copied to clipboard.');
+      }).catch(() => {
+        showToast('Copy ready in the acknowledgment box below.');
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+    }
+
+    hydrateBrand();
+    populateCampusFilter();
+    renderScenarioChips();
+    loadScenario('sc-robotics');
+    renderCatalog();
+    loadGrantIntoReceipt('cathey-stem');
+  </script>
+</body>
+</html>
