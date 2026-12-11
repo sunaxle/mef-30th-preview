@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Executive AI, Research &amp; Operations Support | DR3 Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --board: #18211E;
+      --board-deep: #131A18;
+      --surface: #202B27;
+      --surface-subtle: #26332E;
+      --chalk: #F4F1E8;
+      --chalk-secondary: #C6C2B6;
+      --chalk-muted: #928F84;
+      --rule: rgba(244, 241, 232, 0.13);
+      --rule-strong: rgba(244, 241, 232, 0.24);
+      --ochre: #E6B85C;
+      --ochre-bg: rgba(230, 184, 92, 0.12);
+      --sage: #84B89B;
+      --sage-bg: rgba(132, 184, 155, 0.13);
+      --walnut: #6B4D35;
+      --radius: 6px;
+      --font-serif: 'Lora', Georgia, serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--board);
+      background-image:
+        radial-gradient(ellipse at 20% 10%, rgba(244, 241, 232, 0.04) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 80%, rgba(230, 184, 92, 0.03) 0%, transparent 50%);
+      color: var(--chalk);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Wood rail top accent matching index.html */
+    .top-rail {
+      height: 4px;
+      background: linear-gradient(90deg, #543b27 0%, #7d593c 50%, #543b27 100%);
+    }
+
+    /* Header */
+    header {
+      background: var(--board-deep);
+      border-bottom: 1px solid var(--rule-strong);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--chalk);
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 5px;
+      border: 1.5px solid var(--ochre);
+      background: var(--ochre-bg);
+      color: var(--ochre);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--chalk-muted);
+    }
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+    }
+    .btn svg { width: 15px; height: 15px; stroke-width: 1.9; }
+    .btn-primary {
+      background: var(--ochre);
+      color: #131A18;
+    }
+    .btn-primary:hover { background: #f0c975; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--chalk);
+      border-color: var(--rule-strong);
+    }
+    .btn-outline:hover { background: rgba(244, 241, 232, 0.07); border-color: var(--chalk); }
+
+    /* Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 820px;
+      margin-bottom: 44px;
+      padding-bottom: 32px;
+      border-bottom: 1px dashed var(--rule-strong);
+    }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ochre);
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+      color: var(--chalk);
+    }
+    .hero p {
+      font-size: 16px;
+      color: var(--chalk-secondary);
+      max-width: 720px;
+      margin-bottom: 22px;
+    }
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--sage);
+    }
+
+    /* Section Headers */
+    .section-head {
+      margin-bottom: 20px;
+    }
+    .section-head h2 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .section-head p {
+      font-size: 14.5px;
+      color: var(--chalk-secondary);
+    }
+
+    /* 6-Card Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+      margin-bottom: 52px;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.16s ease;
+    }
+    .service-card:hover { border-color: var(--ochre); }
+    .service-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      background: var(--ochre-bg);
+      border: 1px solid rgba(230, 184, 92, 0.3);
+      color: var(--ochre);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+    .service-icon svg { width: 18px; height: 18px; stroke-width: 1.8; }
+    .service-card h3 {
+      font-family: var(--font-serif);
+      font-size: 17.5px;
+      font-weight: 600;
+      color: var(--chalk);
+    }
+    .service-card p {
+      font-size: 13.8px;
+      color: var(--chalk-secondary);
+    }
+    .service-bullets {
+      list-style: none;
+      margin-top: 6px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12.8px;
+      color: var(--chalk-muted);
+    }
+    .service-bullets li::before {
+      content: "— ";
+      color: var(--sage);
+      font-weight: 600;
+    }
+
+    /* Before vs After Table */
+    .compare-box {
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 52px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.8px; }
+    th {
+      text-align: left;
+      padding: 13px 18px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--chalk-muted);
+      background: var(--board-deep);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+    td {
+      padding: 14px 18px;
+      border-bottom: 1px dashed var(--rule);
+      vertical-align: top;
+      color: var(--chalk-secondary);
+    }
+    tr:last-child td { border-bottom: none; }
+    td strong { color: var(--chalk); }
+    .after-col { color: var(--chalk); }
+    .time-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--sage-bg);
+      color: var(--sage);
+      border: 1px solid rgba(132, 184, 155, 0.35);
+      white-space: nowrap;
+    }
+
+    /* Engagement Options */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin-bottom: 52px;
+    }
+    .tier-card {
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .tier-card.featured {
+      border-color: var(--ochre);
+      background: linear-gradient(180deg, var(--surface-subtle) 0%, var(--surface) 100%);
+    }
+    .tier-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ochre);
+    }
+    .tier-card h3 {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+      margin: 6px 0 8px;
+    }
+    .tier-card p { font-size: 13.5px; color: var(--chalk-secondary); }
+    .tier-list {
+      list-style: none;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--chalk-secondary);
+    }
+    .tier-list li::before { content: "✓ "; color: var(--sage); font-weight: 700; }
+
+    /* CTA Footer Banner */
+    .cta-box {
+      background: var(--board-deep);
+      border: 1px solid var(--ochre);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .cta-box h2 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+    .cta-box p {
+      font-size: 14px;
+      color: var(--chalk-secondary);
+      max-width: 600px;
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 24px 40px;
+      border-top: 1px dashed var(--rule);
+      font-size: 12.5px;
+      color: var(--chalk-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-rail"></div>
+
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-mark">DR3</div>
+        <div>
+          <div class="brand-name">DR3 Systems</div>
+          <div class="brand-sub">Executive AI, Research &amp; Philanthropic Operations &bull; Rio Grande Valley, TX</div>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="index.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="15 18 9 12 15 6"/></svg>
+          Interactive MEF Demo
+        </a>
+        <a class="btn btn-primary" href="#start">Ways to Work Together</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="kicker">Built for Lean 501(c)(3) &amp; Education Foundation Leaders</div>
+      <h1>Give a One-Person Executive Office the Capacity of a Five-Person Team — Without Adding Payroll.</h1>
+      <p>
+        Running a high-impact foundation means juggling donor emails, grant research, board updates, event logistics, and teacher applications all at once. DR3 Systems pairs practical AI workflows with hands-on research and executive operations support—built specifically for Rio Grande Valley nonprofits.
+      </p>
+      <div class="trust-strip">
+        <span>✓ 100% Human-in-the-Loop (Nothing Sends Without Your Approval)</span>
+        <span>✓ Local RGV Partner</span>
+        <span>✓ Zero Long-Term Lock-In</span>
+      </div>
+    </section>
+
+    <!-- 6 CORE SERVICES -->
+    <section>
+      <div class="section-head">
+        <h2>Core Executive Support &amp; AI Services</h2>
+        <p>Modular services designed to take repetitive desk work off your plate while multiplying your fundraising reach.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- 1 -->
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <h3>Grant &amp; Bank CRA Research</h3>
+          <p>Ongoing funder intelligence across regional banks (Federal CRA Community Development), Texas foundations, and corporate sponsors.</p>
+          <ul class="service-bullets">
+            <li>12-month verified deadline &amp; eligibility calendar</li>
+            <li>Board door-opener mapping &amp; warm intro briefs</li>
+            <li>990 funder profiling so you pitch what they actually fund</li>
+          </ul>
+        </div>
+
+        <!-- 2 -->
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <h3>Email Management &amp; Donor Comms</h3>
+          <p>Structured daily/weekly inbox triage and donor correspondence drafted in your exact voice—queued neatly in your Drafts for 1-click review.</p>
+          <ul class="service-bullets">
+            <li>Priority inbox digest (what needs you today vs. noise)</li>
+            <li>Sponsor thank-you notes, renewal nudges &amp; event reminders</li>
+            <li>Zero automated sending—you stay in 100% control</li>
+          </ul>
+        </div>
+
+        <!-- 3 -->
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <h3>Proposal &amp; Impact Report Drafting</h3>
+          <p>Turn rough program notes or teacher check-ins into polished Letters of Inquiry (LOIs), CRA packets, and 1-page photo-verified donor receipts.</p>
+          <ul class="service-bullets">
+            <li>48-hour branded sponsor &amp; CRA exam impact receipts</li>
+            <li>Consistent grant narratives aligned to funder rubrics</li>
+            <li>Annual report &amp; campaign copy drafted in hours, not weeks</li>
+          </ul>
+        </div>
+
+        <!-- 4 -->
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <h3>Board &amp; Executive Briefings</h3>
+          <p>Crisp 1-page weekly or monthly briefings that keep your Board President, Treasurer, and committee chairs aligned without extra meetings.</p>
+          <ul class="service-bullets">
+            <li>Upcoming 30-day grant &amp; sponsorship pipeline snapshot</li>
+            <li>Clear "where the Board can open a door this month" callouts</li>
+            <li>Clean PDF handouts ready for every board packet</li>
+          </ul>
+        </div>
+
+        <!-- 5 -->
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <h3>Custom Donor &amp; Grant Portals</h3>
+          <p>Lightweight, zero-bloat web tools that plug directly into your existing website and Givebutter/Jotform setup—no full redesign required.</p>
+          <ul class="service-bullets">
+            <li>Interactive Adopt-a-Classroom sponsor showcase</li>
+            <li>3-minute Teacher Grant-Writing Assistant</li>
+            <li>Volunteer Committee blind rubric scoring portal</li>
+          </ul>
+        </div>
+
+        <!-- 6 -->
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>1-on-1 Executive AI Coaching</h3>
+          <p>Plain-English, practical training built around your real daily tasks—plus a custom 501(c)(3) Prompt Vault so your team feels confident fast.</p>
+          <ul class="service-bullets">
+            <li>Safe donor-privacy guardrails for nonprofit AI use</li>
+            <li>Repeatable templates for letters, press releases &amp; agendas</li>
+            <li>Hands-on walkthroughs at your pace—zero tech jargon</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEFORE / AFTER -->
+    <section>
+      <div class="section-head">
+        <h2>Where You Reclaim 10–15 Hours Every Week</h2>
+        <p>Concrete operational shifts for a lean foundation office.</p>
+      </div>
+
+      <div class="compare-box">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:24%;">Workflow</th>
+              <th style="width:32%;">Typical Manual Bottleneck</th>
+              <th style="width:32%;">With DR3 Systems Support</th>
+              <th style="width:12%;">Time Saved</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Inbox &amp; Donor Follow-Ups</strong></td>
+              <td>2+ hours/day sorting emails, drafting thank-you notes, and chasing sponsor logos.</td>
+              <td class="after-col">Daily priority digest + personalized replies pre-drafted in your voice for 1-click approval.</td>
+              <td><span class="time-pill">5–7 hrs/wk</span></td>
+            </tr>
+            <tr>
+              <td><strong>Grant &amp; CRA Research</strong></td>
+              <td>Scrambling days before a foundation deadline or relying only on annual event tickets.</td>
+              <td class="after-col">12-month verified RGV CRA &amp; Texas foundation calendar with first-draft packets ready 3 weeks early.</td>
+              <td><span class="time-pill">3–4 hrs/wk</span></td>
+            </tr>
+            <tr>
+              <td><strong>Teacher Grant Cycles</strong></td>
+              <td>100+ inconsistent PDFs emailed to volunteer reviewers and spreadsheet tallying.</td>
+              <td class="after-col">Structured teacher intake + blind committee scoring + 1-click Adopt-a-Classroom catalog for unfunded finalists.</td>
+              <td><span class="time-pill">40+ hrs/cycle</span></td>
+            </tr>
+            <tr>
+              <td><strong>Sponsor Impact Receipts</strong></td>
+              <td>Months of delay gathering classroom photos and writing donor wrap-up reports.</td>
+              <td class="after-col">Teacher uploads 2 photos + 3 bullets once → instant branded 1-page PDF receipt ready for CRA files.</td>
+              <td><span class="time-pill">48-hr turn</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- WAYS TO START -->
+    <section id="start">
+      <div class="section-head">
+        <h2>Flexible Ways to Start</h2>
+        <p>Right-sized for 501(c)(3) budgets—start small with a 30-day sprint, or let a regional CRA sponsor underwrite the full system.</p>
+      </div>
+
+      <div class="tier-grid">
+        <div class="tier-card">
+          <div>
+            <div class="tier-tag">Path 1 &bull; Fast-Start Sprint</div>
+            <h3>30-Day Executive AI &amp; Research Sprint</h3>
+            <p>A focused, one-time engagement to immediately lighten your inbox, train your workflow, and map your next 12 months of RGV grant &amp; CRA funding.</p>
+            <ul class="tier-list">
+              <li>Verified 12-Month RGV CRA &amp; Grant Calendar</li>
+              <li>2 Private 1-on-1 Executive AI &amp; Email Workflow Sessions</li>
+              <li>Custom 501(c)(3) Prompt Vault &amp; Donor Receipt Template</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tier-card featured">
+          <div>
+            <div class="tier-tag">Path 2 &bull; Most Popular</div>
+            <h3>Fractional AI, Research &amp; Growth Partner</h3>
+            <p>Ongoing monthly support combining executive research, donor comms drafting, board briefings, and your live Adopt-a-Classroom &amp; Grant Portal.</p>
+            <ul class="tier-list">
+              <li>Everything in the 30-Day Sprint</li>
+              <li>Monthly Grant/CRA Research, Proposal Drafting &amp; Board Briefs</li>
+              <li>Live Adopt-a-Classroom Showcase &amp; 48-Hr Donor Receipts</li>
+              <li>Designed to self-fund with just 2 adopted classrooms</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tier-card">
+          <div>
+            <div class="tier-tag">Path 3 &bull; Zero Reserve Drain</div>
+            <h3>Bank CRA "Innovation Partner" Underwriting</h3>
+            <p>Prefer to keep 100% of operating reserves dedicated to classrooms? We help structure a single regional bank CRA sponsorship that underwrites Year 1.</p>
+            <ul class="tier-list">
+              <li>$0 out of foundation operating reserves</li>
+              <li>Co-branded "Powered by [Sponsor Bank]" classroom portal</li>
+              <li>Turnkey OCC/FDIC CRA documentation across all campuses</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-box">
+      <div>
+        <h2>Let's Grab 20 Minutes Over Coffee</h2>
+        <p>No hard sell—just an honest conversation about what's taking up the most time on your desk right now, and a live look at how these tools can serve your 30th-anniversary year.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn btn-primary" href="index.html">Explore the Live MEF Demo</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>DR3 Systems &bull; Desiderio "Desi" Romero III &bull; Rio Grande Valley, TX</span>
+    <span>Independent AI, Research &amp; Operations Consulting</span>
+  </footer>
+</body>
+</html>
